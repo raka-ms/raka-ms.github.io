@@ -1,0 +1,32 @@
+{
+  "judul": "Digital Posters",
+  "altSampul": "Three digital posters",
+  "peran": "Graphic Designer",
+  "tugas": "Designed congratulation, commemoration, and project presentation posters.",
+  "masalah": "Each poster has its own audience and purpose, from congratulating winners to explaining an app concept.",
+  "peranDetail": "Handled content research, copywriting, visual concepts, and publication material.",
+  "proses": [
+    "Defined the main message of each poster.",
+    "Wrote the copy and set the information hierarchy.",
+    "Developed the visual concept until it was ready to publish."
+  ],
+  "hasil": "Ready-to-publish posters for Perisai Diri SMKN 1 Cipatujah, the Indonesian Red Cross, a youth theme, and the Talk-in app concept.",
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/poster-perisai-diri.jpg",
+      "keterangan": "Congratulations to Perisai Diri winners"
+    },
+    {
+      "gambar": "/src/assets/uploads/poster-pmi.jpg",
+      "keterangan": "Indonesian Red Cross commemoration"
+    },
+    {
+      "gambar": "/src/assets/uploads/poster-pemuda-berkarya.jpg",
+      "keterangan": "Youth in Action, Innovative Technology"
+    },
+    {
+      "gambar": "/src/assets/uploads/poster-aplikasi.jpg",
+      "keterangan": "Talk-in app concept"
+    }
+  ]
+}

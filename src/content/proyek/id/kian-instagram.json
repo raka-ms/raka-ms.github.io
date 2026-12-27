@@ -1,0 +1,84 @@
+{
+  "judul": "Konten Instagram KIAN Organizer",
+  "kategori": "Desain grafis",
+  "tahun": "2026",
+  "sampul": "/src/assets/uploads/sampul-kian-instagram.jpg",
+  "altSampul": "Enam desain feed Instagram untuk akun kampus dan turnamen",
+  "peran": "Graphic Design Intern",
+  "tugas": "Membuat feed untuk empat akun kampus dan event.",
+  "masalah": "Empat akun, yaitu @kuliahbsiaja, @nusamandiri, @bsiflash, dan @kreasi_unm, punya audiens berbeda. Kontennya harus rutin terbit tanpa kehilangan ciri tiap brand.",
+  "peranDetail": "Mengembangkan ide, konsep, dan desain feed bersama tim kreatif KIAN selama program magang Februari sampai April 2026.",
+  "proses": [
+    "Membaca brief dan mencari ide bersama tim.",
+    "Menentukan gaya visual tiap akun: warna, tipografi, dan jenis ilustrasi.",
+    "Mendesain feed tunggal dan carousel, mulai dari profil mahasiswa sampai promosi turnamen.",
+    "Merevisi desain sesuai masukan sebelum tayang."
+  ],
+  "hasil": "Rangkaian konten untuk empat akun dengan gaya yang bisa dibedakan. Program magang selesai dan bersertifikat.",
+  "alat": [
+    "Canva",
+    "ChatGPT",
+    "Gemini"
+  ],
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/kian-kampus-karier.jpg",
+      "keterangan": "@nusamandiri"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-pray-indonesia.jpg",
+      "keterangan": "@nusamandiri"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-tiga-dampak.jpg",
+      "keterangan": "@nusamandiri"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-delegates.jpg",
+      "keterangan": "@kuliahbsiaja"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-bsiflash-voli.jpg",
+      "keterangan": "@bsiflash"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-bsiflash-orang.jpg",
+      "keterangan": "@bsiflash"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-bsiflash-telepon.jpg",
+      "keterangan": "@bsiflash"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-kreasi-padel.jpg",
+      "keterangan": "@kreasi_unm"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-kreasi-futsal.jpg",
+      "keterangan": "@kreasi_unm"
+    },
+    {
+      "gambar": "/src/assets/uploads/sertifikat-kian.jpg",
+      "keterangan": "Sertifikat kelulusan magang"
+    }
+  ],
+  "bukti": [
+    {
+      "label": "@kuliahbsiaja",
+      "url": "https://www.instagram.com/kuliahbsiaja/"
+    },
+    {
+      "label": "@nusamandiri",
+      "url": "https://www.instagram.com/nusamandiri/"
+    },
+    {
+      "label": "@bsiflash",
+      "url": "https://www.instagram.com/bsiflash/"
+    },
+    {
+      "label": "@kreasi_unm",
+      "url": "https://www.instagram.com/kreasi_unm/"
+    }
+  ],
+  "order": 1
+}

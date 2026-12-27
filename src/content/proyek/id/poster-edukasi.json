@@ -1,0 +1,34 @@
+{
+  "judul": "Poster Edukasi Publik",
+  "kategori": "Desain grafis",
+  "tahun": "",
+  "sampul": "/src/assets/uploads/sampul-poster-edukasi.jpg",
+  "altSampul": "Tiga poster infografis edukasi",
+  "peran": "Desainer & Penulis Materi",
+  "tugas": "Riset materi, menulis copy, dan mendesain infografis.",
+  "masalah": "Topik seperti kesehatan mental, kemiskinan, dan sampah makanan penuh data, sehingga mudah dilewati pembaca kalau tidak diringkas.",
+  "peranDetail": "Melakukan riset, mengolah data, menulis copy, dan mendesain poster.",
+  "proses": [
+    "Mengumpulkan materi dan data tiap topik.",
+    "Meringkas isi menjadi beberapa bagian dengan urutan baca yang jelas.",
+    "Mendesain ilustrasi, tipografi, dan warna sesuai topik."
+  ],
+  "hasil": "Tiga poster infografis siap terbit: SMILE, Kemiskinan Dalam Angka, dan Eco Enzyme.",
+  "alat": [],
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/poster-smile.jpg",
+      "keterangan": "Hindari Stress, SMILE Selamanya"
+    },
+    {
+      "gambar": "/src/assets/uploads/poster-kemiskinan.jpg",
+      "keterangan": "Kemiskinan Dalam Angka, Harapan Dalam Aksi"
+    },
+    {
+      "gambar": "/src/assets/uploads/poster-eco-enzyme.jpg",
+      "keterangan": "Ayo Ubah Sisa Makanan Jadi Solusi Lingkungan"
+    }
+  ],
+  "bukti": [],
+  "order": 5
+}

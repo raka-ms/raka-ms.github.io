@@ -1,0 +1,45 @@
+---
+import Kerangka from './Kerangka.astro';
+import KepalaHalaman from './KepalaHalaman.astro';
+import Kontak from './Kontak.astro';
+import Gambar from './Gambar.astro';
+import { adaGambar } from '../lib/gambar';
+import Alat from './Alat.astro';
+import { ambilHalaman, kataKata, type Bahasa } from '../lib/konten';
+interface Props { bahasa: Bahasa }
+const { bahasa } = Astro.props;
+const t = kataKata(bahasa);
+const utama = ambilHalaman('utama', bahasa);
+const tentang = ambilHalaman('tentang', bahasa);
+const cerita = String(tentang.cerita || tentang.paragraf).split(/\n\s*\n/).filter((p) => p.trim());
+---
+<Kerangka bahasa={bahasa} halaman="tentang" judul={t.tentang} deskripsi={tentang.paragraf}>
+  <KepalaHalaman bahasa={bahasa} judul={t.tentang} />
+  <section class="tentang penuh">
+    <div class="lebar">
+      {adaGambar(tentang.foto) && <figure><Gambar src={tentang.foto} alt={`${t.foto} ${utama.nama}`} lebar={360} loading="eager" /></figure>}
+      <div class="cerita-diri"><h2>{tentang.judul}</h2>{cerita.map((p) => <p class="paragraf">{p}</p>)}</div>
+    </div>
+  </section>
+  {tentang.pendidikan?.length > 0 && (
+    <section class="pengalaman">
+      <div class="lebar">
+        <h2>{t.pendidikan}</h2>
+        <ul class="ringkas dua">
+          {tentang.pendidikan.map((p: any) => <li><h3>{p.sekolah}</h3><p>{p.jurusan}</p><p class="periode">{p.periode}</p></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+  {tentang.keahlian?.length > 0 && (
+    <section class="proyek">
+      <div class="lebar">
+        <h2>{t.keahlian}</h2>
+        <ul class="keahlian">{tentang.keahlian.map((k: any) => <li><h3>{k.nama}</h3><p>{k.isi}</p></li>)}</ul>
+        {tentang.sikap?.length > 0 && <p class="sikap"><strong>{t.sikap}:</strong> {tentang.sikap.join(', ')}</p>}
+      </div>
+    </section>
+  )}
+  {tentang.alat?.length > 0 && <section><div class="lebar"><Alat judul={t.alat} alat={tentang.alat} /></div></section>}
+  <Kontak bahasa={bahasa} />
+</Kerangka>

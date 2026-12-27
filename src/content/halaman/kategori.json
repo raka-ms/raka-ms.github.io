@@ -1,0 +1,94 @@
+{
+  "proyek": [
+    {
+      "nama": "Desain grafis",
+      "inggris": "Graphic design"
+    },
+    {
+      "nama": "Media kreatif",
+      "inggris": "Creative media"
+    },
+    {
+      "nama": "Branding",
+      "inggris": "Branding"
+    },
+    {
+      "nama": "UI/UX",
+      "inggris": "UI/UX"
+    },
+    {
+      "nama": "Videografi",
+      "inggris": "Videography"
+    },
+    {
+      "nama": "Lainnya",
+      "inggris": "Other"
+    }
+  ],
+  "karya": [
+    {
+      "nama": "Poster",
+      "inggris": "Poster"
+    },
+    {
+      "nama": "Feed Instagram",
+      "inggris": "Instagram feed"
+    },
+    {
+      "nama": "Banner",
+      "inggris": "Banner"
+    },
+    {
+      "nama": "Video",
+      "inggris": "Video"
+    },
+    {
+      "nama": "Branding",
+      "inggris": "Branding"
+    },
+    {
+      "nama": "UI/UX",
+      "inggris": "UI/UX"
+    },
+    {
+      "nama": "Lainnya",
+      "inggris": "Other"
+    }
+  ],
+  "pengalaman": [
+    {
+      "nama": "Magang & kerja",
+      "inggris": "Internships & work"
+    },
+    {
+      "nama": "Organisasi",
+      "inggris": "Organizations"
+    },
+    {
+      "nama": "Kepanitiaan & relawan",
+      "inggris": "Events & volunteering"
+    }
+  ],
+  "prestasi": [
+    {
+      "nama": "Lomba",
+      "inggris": "Competition"
+    },
+    {
+      "nama": "Pendanaan",
+      "inggris": "Grant"
+    },
+    {
+      "nama": "Narasumber",
+      "inggris": "Speaker"
+    },
+    {
+      "nama": "Sertifikat",
+      "inggris": "Certificate"
+    },
+    {
+      "nama": "Lainnya",
+      "inggris": "Other"
+    }
+  ]
+}

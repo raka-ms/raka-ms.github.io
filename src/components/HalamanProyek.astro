@@ -1,0 +1,21 @@
+---
+import Kerangka from './Kerangka.astro';
+import KepalaHalaman from './KepalaHalaman.astro';
+import Kontak from './Kontak.astro';
+import KartuProyek from './KartuProyek.astro';
+import DetailProyek from './DetailProyek.astro';
+import { ambilDaftar, kataKata, pilihanSaring, type Bahasa } from '../lib/konten';
+interface Props { bahasa: Bahasa }
+const { bahasa } = Astro.props;
+const t = kataKata(bahasa);
+const proyek = await ambilDaftar('proyek', bahasa);
+const saring = pilihanSaring(proyek.map((p) => p.data.kategori), 'proyek', bahasa);
+---
+<Kerangka bahasa={bahasa} halaman="proyek" judul={t.semuaProyek}>
+  <KepalaHalaman bahasa={bahasa} judul={t.semuaProyek} saring={saring} />
+  <section class="proyek penuh">
+    <div class="lebar"><div class="kisi">{proyek.map((p) => <KartuProyek p={p} bahasa={bahasa} />)}</div></div>
+  </section>
+  <Kontak bahasa={bahasa} />
+  <Fragment slot="dialog"><DetailProyek proyek={proyek} bahasa={bahasa} /></Fragment>
+</Kerangka>

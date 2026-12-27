@@ -1,0 +1,38 @@
+---
+import Gambar from './Gambar.astro';
+import Ikon from './Ikon.astro';
+import Video from './Video.astro';
+import { cariGambar } from '../lib/gambar';
+import { kataKata, terjemah, type Bahasa } from '../lib/konten';
+interface Props { karya: { id: string; data: any }[]; bahasa: Bahasa }
+const { karya, bahasa } = Astro.props;
+const t = kataKata(bahasa);
+// Gambar dibatasi tingginya supaya terlihat utuh dan tidak pecah karena terlalu diperbesar.
+const ukuran = (path: string) => {
+  const g = cariGambar(path);
+  if (!g) return 'width: auto; max-width: 100%; max-height: 640px';
+  return `width: min(100%, ${Math.round(Math.min(640, g.height * 1.35) * (g.width / g.height))}px)`;
+};
+---
+{karya.map(({ id, data }) => {
+  // Pada karya video, gambar pertama hanya dipakai sebagai sampul.
+  const gambar = data.video[0]?.sumber ? data.gambar.slice(1) : data.gambar;
+  return (
+    <dialog class="detail karya-detail" id={`karya-${id}`} aria-labelledby={`judul-karya-${id}`}>
+      <div class="detail-kepala">
+        <p>{[terjemah(data.kategori, bahasa, 'karya'), data.tahun].filter(Boolean).join(', ')}</p>
+        <button type="button" data-salin-tautan>{t.salinTautan}</button>
+        <button type="button" data-tutup aria-label={t.tutup}><Ikon nama="tutup" /></button>
+      </div>
+      <div class="detail-isi">
+        <h2 id={`judul-karya-${id}`}>{data.judul}</h2>
+        {data.klien && <p class="info">{t.klien} {data.klien}</p>}
+        {data.keterangan && <p class="uraian">{data.keterangan}</p>}
+        {data.video.map((v: any) => <Video video={v} judul={data.judul} bahasa={bahasa} />)}
+        {gambar.map((g: string, i: number) => (
+          <Gambar src={g} alt={gambar.length > 1 ? `${data.judul}, ${i + 1}` : data.judul} lebar={640} class="utuh" style={ukuran(g)} />
+        ))}
+      </div>
+    </dialog>
+  );
+})}

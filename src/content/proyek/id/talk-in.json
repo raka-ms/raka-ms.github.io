@@ -1,0 +1,34 @@
+{
+  "judul": "Web Talk-in",
+  "kategori": "UI/UX",
+  "tahun": "2025",
+  "video": [
+    {
+      "judul": "",
+      "tautan": ""
+    }
+  ],
+  "sampul": "/src/assets/uploads/sampul-talk-in.jpg",
+  "altSampul": "Poster rancangan Talk-in dengan beberapa tampilan layar ponsel",
+  "peran": "UI/UX Designer & Ketua Tim",
+  "tugas": "Merancang ruang aman digital untuk bercerita dan belajar soal emosi.",
+  "masalah": "Tidak semua orang punya tempat aman untuk bercerita. Banyak yang memilih diam karena takut dihakimi atau dianggap lemah.",
+  "peranDetail": "Memimpin tim mahasiswa Universitas Nusa Mandiri yang merancang Talk-in untuk GEMASTIK XVIII, kategori UI/UX Design.",
+  "proses": [
+    "Empathize: memahami kebutuhan dan pengalaman emosi pengguna.",
+    "Define: merumuskan masalah utama.",
+    "Ideate: menyusun ide solusi dan fitur.",
+    "Prototype: membuat purwarupa Talk-in.",
+    "Test: menguji purwarupa bersama pengguna."
+  ],
+  "hasil": "Rancangan Talk-in dengan komunitas, konsultasi profesional, chatbot AI, dan mood tracker, disajikan dalam poster GEMASTIK XVIII.",
+  "alat": [],
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/poster-aplikasi.jpg",
+      "keterangan": "Poster rancangan Talk-in"
+    }
+  ],
+  "bukti": [],
+  "order": 4.5
+}

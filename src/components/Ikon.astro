@@ -1,0 +1,15 @@
+---
+const jalur = {
+  unduh: '<path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/>',
+  surat: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>',
+  panah: '<path d="M5 12h14m0 0-5.5-5.5M19 12l-5.5 5.5"/>',
+  keluar: '<path d="M7 17 17 7m0 0H9m8 0v8"/>',
+  tutup: '<path d="m6 6 12 12M18 6 6 18"/>',
+  putar: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>',
+  menu: '<path d="M4 8h16M4 16h16"/>',
+  linkedin: '<path d="M7 10v7M7 7v.01M11.5 17v-7m0 3.2c0-1.9 1.2-3.2 2.8-3.2s2.7 1.1 2.7 3.2V17"/><rect x="3" y="3" width="18" height="18" rx="3"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/>',
+};
+interface Props { nama: keyof typeof jalur }
+---
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={jalur[Astro.props.nama]} />

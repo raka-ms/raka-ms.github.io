@@ -1,0 +1,17 @@
+---
+import Gambar from './Gambar.astro';
+import { adaGambar } from '../lib/gambar';
+interface Props { judul: string; alat: { nama: string; guna?: string; logo?: string }[] }
+const { judul, alat } = Astro.props;
+---
+          <div class="alat">
+            <h3>{judul}</h3>
+            <ul>
+              {alat.map((a) => (
+                <li>
+                  {adaGambar(a.logo) ? <Gambar src={a.logo} alt="" lebar={40} /> : <span class="inisial" aria-hidden="true">{a.nama.charAt(0)}</span>}
+                  <span><strong>{a.nama}</strong>{a.guna}</span>
+                </li>
+              ))}
+            </ul>
+          </div>

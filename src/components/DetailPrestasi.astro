@@ -1,0 +1,31 @@
+---
+import Gambar from './Gambar.astro';
+import Ikon from './Ikon.astro';
+import { cariGambar, gambarLuar } from '../lib/gambar';
+import { kataKata, terjemah, type Bahasa } from '../lib/konten';
+interface Props { prestasi: { id: string; data: any }[]; bahasa: Bahasa }
+const { prestasi, bahasa } = Astro.props;
+const t = kataKata(bahasa);
+---
+{prestasi.map(({ id, data }) => {
+  const g = gambarLuar(data.gambar) ?? cariGambar(data.gambar)?.src;
+  return g && (
+    <dialog class="detail" id={`prestasi-${id}`} aria-labelledby={`judul-prestasi-${id}`}>
+      <div class="detail-kepala">
+        <p>{[terjemah(data.jenis, bahasa, 'prestasi'), data.tahun].filter(Boolean).join(', ')}</p>
+        <button type="button" data-salin-tautan>{t.salinTautan}</button>
+        <button type="button" data-tutup aria-label={t.tutup}><Ikon nama="tutup" /></button>
+      </div>
+      <div class="detail-isi">
+        <p class="hasil">{data.hasil}</p>
+        <h2 id={`judul-prestasi-${id}`}>{data.judul}</h2>
+        <Gambar src={data.gambar} alt={`${t.prestasi}: ${data.judul}`} lebar={900} sizes="(max-width: 960px) 92vw, 900px" class="utuh" />
+        <div class="cerita">
+          {data.detail && <section><h3>{t.keterangan}</h3><p>{data.detail}</p></section>}
+          {data.penyelenggara && <section><h3>{t.penyelenggara}</h3><p>{data.penyelenggara}</p></section>}
+          <section><h3>{t.bukti}</h3><p class="bukti"><a href={g} target="_blank" rel="noopener">{t.ukuranPenuh}<Ikon nama="keluar" /></a></p></section>
+        </div>
+      </div>
+    </dialog>
+  );
+})}

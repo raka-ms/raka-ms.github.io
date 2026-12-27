@@ -1,0 +1,36 @@
+{
+  "judul": "Identitas Visual Dimsenyum",
+  "kategori": "Branding",
+  "tahun": "",
+  "sampul": "/src/assets/uploads/sampul-dimsenyum.jpg",
+  "altSampul": "Mockup laptop, buku, papan nama, mug, topi, booth, tas, dan kemasan Dimsenyum",
+  "peran": "Brand Designer",
+  "tugas": "Membuat logo dan menerapkannya ke kemasan, seragam, dan booth.",
+  "masalah": "Dimsenyum, sebuah konsep brand dimsum, butuh identitas yang ramah dan tetap dikenali di media apa pun, dari gelas sampai papan nama.",
+  "peranDetail": "Merancang logo dan seluruh penerapannya pada mockup.",
+  "proses": [
+    "Mencari arah karakter: dimsum yang tersenyum.",
+    "Menggambar logo dan menentukan merah sebagai warna utama.",
+    "Menerapkan logo ke kemasan, tas, topi, mug, booth, papan nama, dan kartu identitas.",
+    "Memeriksa konsistensi warna dan ukuran logo di semua media."
+  ],
+  "hasil": "Satu set identitas visual yang konsisten di sepuluh media.",
+  "alat": [
+    "Illustrator",
+    "Photoshop",
+    "Figma",
+    "Canva"
+  ],
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/dimsenyum-mockup.jpg",
+      "keterangan": "Penerapan pada kemasan dan merchandise"
+    },
+    {
+      "gambar": "/src/assets/uploads/dimsenyum-kartu-identitas.jpg",
+      "keterangan": "Kartu identitas dan lanyard"
+    }
+  ],
+  "bukti": [],
+  "order": 3
+}

@@ -1,0 +1,18 @@
+---
+import { Image } from 'astro:assets';
+import { alamatGambar, cariGambar, gambarLuar } from '../lib/gambar';
+
+interface Props { src?: string; alt: string; lebar: number; sizes?: string; loading?: 'lazy' | 'eager'; class?: string; style?: string }
+const { src, alt, lebar, sizes, loading = 'lazy', class: kelas, style } = Astro.props;
+const gambar = cariGambar(src);
+const luar = gambarLuar(src);
+const [pertama, cadangan] = luar ? alamatGambar(luar) : [];
+const maks = gambar ? Math.min(gambar.width, lebar * 2) : 0;
+const widths = [...new Set([Math.min(maks, Math.round(lebar / 2)), Math.min(maks, lebar), maks])];
+---
+{gambar && (
+  <Image src={gambar} alt={alt} width={Math.min(gambar.width, lebar)} widths={widths}
+    sizes={sizes ?? `${lebar}px`} loading={loading} fetchpriority={loading === 'eager' ? 'high' : undefined}
+    quality={82} class={kelas} style={style} />
+)}
+{pertama && <img src={pertama} data-cadangan={cadangan} alt={alt} loading={loading} decoding="async" referrerpolicy="no-referrer" class={kelas} style={style} />}

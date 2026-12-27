@@ -1,0 +1,31 @@
+---
+import Ikon from './Ikon.astro';
+import { ambilHalaman, kataKata, type Bahasa } from '../lib/konten';
+interface Props { bahasa: Bahasa }
+const { bahasa } = Astro.props;
+const t = kataKata(bahasa);
+const kontak = ambilHalaman('kontak', bahasa);
+const surel = kontak.email && `mailto:${kontak.email}?subject=${encodeURIComponent(kontak.subjek || '')}`;
+---
+<section class="kontak" id="kontak">
+  <div class="lebar">
+    <div>
+      <h2>{kontak.judul}</h2>
+      <p>{kontak.teks}</p>
+    </div>
+    <ul>
+      {kontak.email && (
+        <li><Ikon nama="surat" /><div><span>Email</span><a href={surel}>{kontak.email}</a></div></li>
+      )}
+      {kontak.linkedinNama && (
+        <li><Ikon nama="linkedin" /><div><span>LinkedIn</span>{kontak.linkedinUrl ? <a href={kontak.linkedinUrl}>{kontak.linkedinNama}</a> : <b>{kontak.linkedinNama}</b>}</div></li>
+      )}
+      {kontak.instagramUrl && (
+        <li><Ikon nama="instagram" /><div><span>Instagram</span><a href={kontak.instagramUrl}>{kontak.instagramNama}</a></div></li>
+      )}
+      {(kontak.lainnya ?? []).filter((l: any) => l.url).map((l: any) => (
+        <li><Ikon nama="keluar" /><div><span>{l.label}</span><a href={l.url}>{l.nama || l.url}</a></div></li>
+      ))}
+    </ul>
+  </div>
+</section>

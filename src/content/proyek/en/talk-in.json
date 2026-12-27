@@ -1,0 +1,23 @@
+{
+  "judul": "Talk-in Web",
+  "altSampul": "Talk-in concept poster with several phone screens",
+  "peran": "UI/UX Designer & Team Lead",
+  "tugas": "Designed a safe digital space to share stories and learn about emotions.",
+  "masalah": "Not everyone has a safe place to talk. Many stay silent for fear of being judged or seen as weak.",
+  "peranDetail": "Led a team of Universitas Nusa Mandiri students designing Talk-in for GEMASTIK XVIII, UI/UX Design category.",
+  "proses": [
+    "Empathize: understood users’ needs and emotional experiences.",
+    "Define: framed the main problem.",
+    "Ideate: developed solution and feature ideas.",
+    "Prototype: built the Talk-in prototype.",
+    "Test: tested the prototype with users."
+  ],
+  "hasil": "A Talk-in concept with a community, professional consultations, an AI chatbot, and a mood tracker, presented in a GEMASTIK XVIII poster.",
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/poster-aplikasi.jpg",
+      "keterangan": "Talk-in concept poster"
+    }
+  ],
+  "bukti": []
+}

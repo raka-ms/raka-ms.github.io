@@ -1,0 +1,82 @@
+{
+  "judul": "From computer networks to digital design",
+  "paragraf": "I have been a Digital Business student at Universitas Nusa Mandiri since 2024 and graduated from a vocational school in Computer and Network Engineering. My main interests are graphic design, digital marketing, and social media content, and I aim to work as a Graphic Designer or Digital Marketer in a digital and creative team. I regularly work on feed designs, posters, visual identity, digital promotional material, content copywriting, and event videography, with UI/UX as a supporting skill. At work I am communicative, adaptable, a team player, good at managing my time, and eager to keep learning.",
+  "alat": [
+    {
+      "nama": "Adobe Illustrator",
+      "guna": "Logos and vectors",
+      "logo": "/src/assets/uploads/logo-illustrator.png"
+    },
+    {
+      "nama": "Adobe Photoshop",
+      "guna": "Image editing and mockups",
+      "logo": "/src/assets/uploads/logo-photoshop.png"
+    },
+    {
+      "nama": "Canva",
+      "guna": "Social media content",
+      "logo": "/src/assets/uploads/logo-canva.png"
+    },
+    {
+      "nama": "CapCut",
+      "guna": "Short video editing",
+      "logo": "/src/assets/uploads/logo-capcut.png"
+    },
+    {
+      "nama": "Figma",
+      "guna": "UI/UX and prototypes",
+      "logo": "/src/assets/uploads/logo-figma.png"
+    },
+    {
+      "nama": "Microsoft Office",
+      "guna": "Documents and slides",
+      "logo": "/src/assets/uploads/logo-microsoft-office.png"
+    }
+  ],
+  "cerita": "My interest in the digital world started at a vocational school for Computer and Network Engineering. I learned to install networks and pull fiber optic cable during my internship, while leading the school ICT club, which handled printing, documentation, and banner design.\n\nIn the Digital Business program at Universitas Nusa Mandiri, I went deeper into design. I created content for the student association, took on freelance projects, joined UI/UX and infographic competitions, and then interned as a graphic designer at KIAN Organizer. I was also part of a PKM-PM team that received a grant in 2026.\n\nI am looking for a place to keep growing as a Graphic Designer or Digital Marketer in a digital and creative team. My UI/UX skills support that work when a design needs to become a website or an app.",
+  "pendidikan": [
+    {
+      "sekolah": "Universitas Nusa Mandiri",
+      "jurusan": "Digital Business",
+      "periode": "2024 - Present"
+    },
+    {
+      "sekolah": "SMKN 1 Cipatujah",
+      "jurusan": "Computer and Network Engineering",
+      "periode": "2021 - 2024"
+    }
+  ],
+  "keahlian": [
+    {
+      "nama": "Graphic design",
+      "isi": "Creating feeds, posters, and infographics for campuses, events, and organizations."
+    },
+    {
+      "nama": "Digital marketing & social media",
+      "isi": "Planning and publishing Instagram and TikTok content, and creating digital promotional material for campuses, tournaments, and the PKM-PM program."
+    },
+    {
+      "nama": "Visual identity",
+      "isi": "Designing logos and applying them to packaging, merchandise, and signage."
+    },
+    {
+      "nama": "Content copywriting",
+      "isi": "Researching topics and turning data into copy that is easy to read."
+    },
+    {
+      "nama": "Event videography",
+      "isi": "Operating cameras for seminars and an international forum."
+    },
+    {
+      "nama": "UI/UX design",
+      "isi": "A supporting skill: building flows, interfaces, and prototypes in Figma, such as the Isfira Jeans web store."
+    }
+  ],
+  "sikap": [
+    "Communicative",
+    "Collaborative",
+    "Adaptable",
+    "Good time management",
+    "Eager to learn"
+  ]
+}

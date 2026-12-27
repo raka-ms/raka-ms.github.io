@@ -1,0 +1,43 @@
+{
+  "judul": "PKM-PM EcoWorth",
+  "altSampul": "EcoWorth Instagram content and its profile on a phone",
+  "peran": "Media & Creative",
+  "tugas": "Managed social media, publication design, and recap videos.",
+  "masalah": "This eco enzyme community program had to be understood by residents and the wider public, and documented well as a 2026 PKM-PM grant recipient.",
+  "peranDetail": "Responsible for social media, publication design, content templates, and activity recap videos.",
+  "proses": [
+    "Built content templates to keep every post consistent.",
+    "Designed content for the team introduction, program introduction, transitions, and results.",
+    "Edited recap videos of the activities.",
+    "Managed the program’s Instagram account."
+  ],
+  "hasil": "The program was documented from introduction to closing, and its activities were covered by Republika.",
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/ecoworth-tim.jpg",
+      "keterangan": "Team introduction"
+    },
+    {
+      "gambar": "/src/assets/uploads/ecoworth-hasil.jpg",
+      "keterangan": "Program results"
+    },
+    {
+      "gambar": "/src/assets/uploads/ecoworth-pengenalan.jpg",
+      "keterangan": "Program introduction"
+    },
+    {
+      "gambar": "/src/assets/uploads/ecoworth-publikasi.jpg",
+      "keterangan": "Media coverage in Republika"
+    },
+    {
+      "gambar": "/src/assets/uploads/ecoworth-transisi.jpg",
+      "keterangan": "Program closing"
+    }
+  ],
+  "bukti": [
+    {
+      "label": "@pkmpmecoworth on Instagram",
+      "url": "https://www.instagram.com/pkmpmecoworth/"
+    }
+  ]
+}

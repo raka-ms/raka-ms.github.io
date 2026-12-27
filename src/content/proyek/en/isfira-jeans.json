@@ -1,0 +1,43 @@
+{
+  "judul": "Isfira Jeans Web Store",
+  "altSampul": "Laptop showing the Isfira Jeans home page above its product and size chart pages",
+  "peran": "UI/UX Designer",
+  "tugas": "Designed the flow, interface, and prototype for a denim maker’s website.",
+  "masalah": "Isfira Konveksi needed a site that explains products, ordering, and sizing in one place, so buyers are not confused before contacting the seller.",
+  "peranDetail": "Handled the UI/UX from understanding user needs to an interactive prototype in Figma.",
+  "proses": [
+    "Understood the needs of buyers and the business owner using Design Thinking.",
+    "Structured the pages: home, about, products, how to order, size chart, transactions, and contact.",
+    "Designed a denim-inspired interface with a consistent dark blue.",
+    "Connected every page into an interactive prototype."
+  ],
+  "hasil": "A complete site design with product pages, a size chart, and a WhatsApp call to order, ready to be tested as a prototype.",
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/isfira-produk.jpg",
+      "keterangan": "Product page"
+    },
+    {
+      "gambar": "/src/assets/uploads/isfira-ukuran.jpg",
+      "keterangan": "Size chart"
+    },
+    {
+      "gambar": "/src/assets/uploads/isfira-tentang.jpg",
+      "keterangan": "About Isfira"
+    },
+    {
+      "gambar": "/src/assets/uploads/isfira-transaksi.jpg",
+      "keterangan": "Transaction page"
+    },
+    {
+      "gambar": "/src/assets/uploads/isfira-kontak.jpg",
+      "keterangan": "Contact page"
+    }
+  ],
+  "bukti": [
+    {
+      "label": "View the design in Figma",
+      "url": "https://www.figma.com/design/WnPsz1gGYTs4cpJ1Bs3Uq3/website-Isfira-Konveksi"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+---
+import Gambar from './Gambar.astro';
+import Ikon from './Ikon.astro';
+import { kataKata, type Bahasa } from '../lib/konten';
+interface Props { p: { id: string; data: any }; bahasa: Bahasa }
+const { p, bahasa } = Astro.props;
+const t = kataKata(bahasa);
+---
+<article class="kartu" data-saring={p.data.kategori}>
+  <a class="sampul" href={`#proyek-${p.id}`} aria-label={`${t.detail}: ${p.data.judul}`}>
+    {!p.data.sampul && <span class="kosong">{p.data.video[0]?.video.layanan}</span>}
+    <Gambar src={p.data.sampul} alt={p.data.altSampul || p.data.judul} lebar={400} sizes="(max-width: 700px) 92vw, (max-width: 1040px) 31vw, 400px" />
+    {p.data.sampulOtomatis && <span class="putar"><Ikon nama="putar" /></span>}
+    <span class="buka">{t.detail}<Ikon nama="panah" /></span>
+  </a>
+  <div class="kartu-isi">
+    <h3>{p.data.judul}</h3>
+    <dl>
+      <div><dt>{t.peran}</dt><dd>{p.data.peran}</dd></div>
+      <div><dt>{t.tugas}</dt><dd>{p.data.tugas}</dd></div>
+    </dl>
+  </div>
+</article>

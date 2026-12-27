@@ -1,0 +1,15 @@
+---
+import Kerangka from './Kerangka.astro';
+import KepalaHalaman from './KepalaHalaman.astro';
+import Kontak from './Kontak.astro';
+import DaftarPengalaman from './DaftarPengalaman.astro';
+import { kataKata, type Bahasa } from '../lib/konten';
+interface Props { bahasa: Bahasa }
+const { bahasa } = Astro.props;
+const t = kataKata(bahasa);
+---
+<Kerangka bahasa={bahasa} halaman="pengalaman" judul={t.pengalaman}>
+  <KepalaHalaman bahasa={bahasa} judul={t.pengalaman} />
+  <section class="pengalaman penuh"><div class="lebar"><DaftarPengalaman bahasa={bahasa} /></div></section>
+  <Kontak bahasa={bahasa} />
+</Kerangka>

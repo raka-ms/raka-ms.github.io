@@ -1,0 +1,43 @@
+{
+  "judul": "Poster Digital",
+  "kategori": "Desain grafis",
+  "tahun": "2025",
+  "sampul": "/src/assets/uploads/sampul-poster-digital.jpg",
+  "altSampul": "Tiga poster digital",
+  "peran": "Graphic Designer",
+  "tugas": "Mendesain poster ucapan, peringatan, dan presentasi karya.",
+  "masalah": "Setiap poster punya audiens dan tujuan berbeda, dari ucapan juara sampai penjelasan rancangan aplikasi.",
+  "peranDetail": "Menangani riset konten, copywriting, konsep visual, dan materi publikasi.",
+  "proses": [
+    "Merumuskan pesan utama tiap poster.",
+    "Menyusun copy dan hierarki informasi.",
+    "Mengembangkan konsep visual sampai siap terbit."
+  ],
+  "hasil": "Poster siap terbit untuk Perisai Diri SMKN 1 Cipatujah, Palang Merah Indonesia, tema pemuda, dan rancangan aplikasi Talk-in.",
+  "alat": [
+    "Photoshop",
+    "Illustrator",
+    "Figma",
+    "Canva"
+  ],
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/poster-perisai-diri.jpg",
+      "keterangan": "Ucapan juara Perisai Diri"
+    },
+    {
+      "gambar": "/src/assets/uploads/poster-pmi.jpg",
+      "keterangan": "Peringatan Palang Merah Indonesia"
+    },
+    {
+      "gambar": "/src/assets/uploads/poster-pemuda-berkarya.jpg",
+      "keterangan": "Pemuda Beraksi, Teknologi Berinovasi"
+    },
+    {
+      "gambar": "/src/assets/uploads/poster-aplikasi.jpg",
+      "keterangan": "Rancangan aplikasi Talk-in"
+    }
+  ],
+  "bukti": [],
+  "order": 6
+}

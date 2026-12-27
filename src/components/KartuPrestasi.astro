@@ -1,0 +1,23 @@
+---
+import Gambar from './Gambar.astro';
+import Ikon from './Ikon.astro';
+import { adaGambar } from '../lib/gambar';
+import { kataKata, terjemah, type Bahasa } from '../lib/konten';
+interface Props { p: { id: string; data: any }; bahasa: Bahasa }
+const { p: { id, data }, bahasa } = Astro.props;
+const t = kataKata(bahasa);
+---
+<article class="kartu" data-saring={data.jenis}>
+  {adaGambar(data.gambar) && (
+    <a class="sampul sertifikat" href={`#prestasi-${id}`} aria-label={`${t.detail}: ${data.judul}`}>
+      <Gambar src={data.gambar} alt="" lebar={400} sizes="(max-width: 700px) 92vw, (max-width: 1040px) 31vw, 400px" />
+      <span class="buka">{t.detail}<Ikon nama="panah" /></span>
+    </a>
+  )}
+  <div class="kartu-isi">
+    <p class="hasil">{data.hasil}</p>
+    <h3>{data.judul}</h3>
+    <p class="info">{data.penyelenggara}</p>
+    <p class="info">{[terjemah(data.jenis, bahasa, 'prestasi'), data.tahun].filter(Boolean).join(', ')}</p>
+  </div>
+</article>

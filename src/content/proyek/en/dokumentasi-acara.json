@@ -1,0 +1,36 @@
+{
+  "judul": "KIAN EO Event Documentation",
+  "altSampul": "IEEE YESIST12 group photo and Raka operating a camera",
+  "peran": "Camera Operator",
+  "tugas": "Filmed and documented the key moments of each event.",
+  "masalah": "International forums and large seminars run without retakes, so key moments must be captured the first time.",
+  "peranDetail": "Camera operator at the IEEE YESIST12 Grand Finale 2026 and the Pemuda Digital seminar.",
+  "proses": [
+    "Coordinated with the production team before the event.",
+    "Chose camera angles to follow the course of the event.",
+    "Recorded speakers, participants, and the atmosphere throughout."
+  ],
+  "hasil": "Documentation of both events was completed, and the contribution was recognized with KIAN certificates.",
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/yesist12-panggung.jpg",
+      "keterangan": "IEEE YESIST12 Grand Finale 2026"
+    },
+    {
+      "gambar": "/src/assets/uploads/yesist12-kamera.jpg",
+      "keterangan": "Main camera position"
+    },
+    {
+      "gambar": "/src/assets/uploads/pemuda-digital.jpg",
+      "keterangan": "Pemuda Digital seminar"
+    },
+    {
+      "gambar": "/src/assets/uploads/sertifikat-yesist12.jpg",
+      "keterangan": "YESIST12 certificate"
+    },
+    {
+      "gambar": "/src/assets/uploads/sertifikat-pemuda-digital.jpg",
+      "keterangan": "Pemuda Digital certificate"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+---
+import Ikon from './Ikon.astro';
+import { alamatHalaman, kataKata, type Bahasa } from '../lib/konten';
+interface Props { bahasa: Bahasa; judul: string; saring?: [string, string][] }
+const { bahasa, judul, saring = [] } = Astro.props;
+const t = kataKata(bahasa);
+---
+<div class="kepala-halaman">
+  <div class="lebar">
+    <a class="kembali" href={alamatHalaman('beranda', bahasa)}><Ikon nama="panah" />{t.kembali}</a>
+    <h1>{judul}</h1>
+    {saring.length > 1 && (
+      <div class="saring" role="group" aria-label={t.jenis}>
+        <button type="button" data-pilih="" aria-pressed="true">{t.semua}</button>
+        {saring.map(([nilai, label]) => <button type="button" data-pilih={nilai} aria-pressed="false">{label}</button>)}
+      </div>
+    )}
+  </div>
+</div>

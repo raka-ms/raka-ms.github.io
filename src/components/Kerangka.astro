@@ -1,0 +1,71 @@
+---
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
+import '../styles/global.css';
+import Ikon from './Ikon.astro';
+import { alamatGambar, cariGambar, gambarLuar } from '../lib/gambar';
+import { alamatHalaman, ambilDaftar, ambilHalaman, kataKata, tautan, type Bahasa, type Halaman } from '../lib/konten';
+
+interface Props { bahasa: Bahasa; halaman: Halaman; judul?: string; deskripsi?: string }
+const { bahasa, halaman, judul, deskripsi } = Astro.props;
+const t = kataKata(bahasa);
+const utama = ambilHalaman('utama', bahasa);
+const kontak = ambilHalaman('kontak', bahasa);
+const beranda = alamatHalaman('beranda', bahasa);
+const versi = { id: alamatHalaman(halaman, 'id'), en: alamatHalaman(halaman, 'en') };
+// Bagian yang belum punya isi tidak ditampilkan di menu.
+const isi = Object.fromEntries(await Promise.all((['proyek', 'karya', 'pengalaman', 'prestasi'] as const).map(async (n) => [n, (await ambilDaftar(n, bahasa)).length])));
+const menu = (['beranda', 'tentang', 'proyek', 'karya', 'pengalaman', 'prestasi', 'kontak'] as const).filter((id) => isi[id] !== 0);
+const bagikan = gambarLuar(utama.gambarBagikan) ? alamatGambar(utama.gambarBagikan)[0]! : cariGambar(utama.gambarBagikan)?.src ?? tautan('/og.jpg');
+const tahun = new Date().getFullYear();
+const orang = {
+  '@context': 'https://schema.org', '@type': 'Person', name: utama.nama, jobTitle: utama.peran,
+  email: kontak.email, url: new URL(tautan('/'), Astro.site).href, sameAs: [kontak.linkedinUrl, kontak.instagramUrl, ...(kontak.lainnya ?? []).map((l: any) => l.url)].filter(Boolean),
+};
+---
+<!doctype html>
+<html lang={bahasa}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{judul ? `${judul} - ${utama.nama}` : utama.nama}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={deskripsi || utama.deskripsi} />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href={tautan('/favicon.svg')} type="image/svg+xml" />
+    <link rel="canonical" href={new URL(versi[bahasa], Astro.site).href} />
+    <link rel="alternate" hreflang="id" href={new URL(versi.id, Astro.site).href} />
+    <link rel="alternate" hreflang="en" href={new URL(versi.en, Astro.site).href} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={judul ? `${judul} - ${utama.nama}` : `${utama.nama}, ${utama.peran}`} />
+    <meta property="og:description" content={deskripsi || utama.deskripsi} />
+    <meta property="og:image" content={new URL(bagikan, Astro.site).href} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(orang).replace(/</g, '\\u003c')} />
+  </head>
+  <body data-tersalin={t.tersalin} data-gagal={t.gagal} data-gambar-gagal={t.gambarGagal}>
+    <a class="lewati" href="#isi">{t.lewati}</a>
+
+    <header class="kepala">
+      <div class="lebar">
+        <a class="merek" href={halaman === 'beranda' ? '#beranda' : beranda} aria-label={utama.nama}><span class="nama">{utama.nama}</span><span class="singkat" aria-hidden="true">{utama.nama.split(' ')[0]}</span></a>
+        <button class="tombol-menu" type="button" aria-expanded="false" aria-controls="menu"><Ikon nama="menu" />{t.menu}</button>
+        <nav id="menu" aria-label={t.menu}>
+          {menu.map((id) => <a href={`${halaman === 'beranda' ? '' : beranda}#${id}`} data-bagian={id} aria-current={halaman === id && halaman !== 'beranda' ? 'true' : undefined}>{t[id]}</a>)}
+          <p class="bahasa">
+            <a href={versi.id} hreflang="id" lang="id" aria-label="Bahasa Indonesia" aria-current={bahasa === 'id' ? 'page' : undefined}>ID</a>
+            <a href={versi.en} hreflang="en" lang="en" aria-label="English" aria-current={bahasa === 'en' ? 'page' : undefined}>EN</a>
+          </p>
+          {utama.cv && <a class="tombol kecil" href={tautan(utama.cv)} download>{t.cv}<Ikon nama="unduh" /></a>}
+        </nav>
+      </div>
+    </header>
+
+    <main id="isi">
+      <slot />
+    </main>
+
+    <footer><div class="lebar"><p>© {tahun} {utama.nama}</p><a href="#isi">{t.atas}</a></div></footer>
+
+    <slot name="dialog" />
+    <script src="../lib/situs.ts"></script>
+  </body>
+</html>

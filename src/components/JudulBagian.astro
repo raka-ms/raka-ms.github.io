@@ -1,0 +1,9 @@
+---
+import Ikon from './Ikon.astro';
+interface Props { judul: string; href: string; tautan: string }
+const { judul, href, tautan } = Astro.props;
+---
+<div class="judul-bagian">
+  <h2>{judul}</h2>
+  <a class="selengkapnya" href={href} aria-label={`${tautan}: ${judul}`}>{tautan}<Ikon nama="panah" /></a>
+</div>

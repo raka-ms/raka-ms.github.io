@@ -1,0 +1,133 @@
+---
+import Kerangka from './Kerangka.astro';
+import Gambar from './Gambar.astro';
+import Ikon from './Ikon.astro';
+import { adaGambar } from '../lib/gambar';
+import Alat from './Alat.astro';
+import JudulBagian from './JudulBagian.astro';
+import KartuProyek from './KartuProyek.astro';
+import KartuPrestasi from './KartuPrestasi.astro';
+import KartuKarya from './KartuKarya.astro';
+import DetailKarya from './DetailKarya.astro';
+import DetailProyek from './DetailProyek.astro';
+import DetailPrestasi from './DetailPrestasi.astro';
+import Kontak from './Kontak.astro';
+import { alamatHalaman, ambilDaftar, ambilHalaman, kataKata, tautan, terjemah, urutKategori, type Bahasa } from '../lib/konten';
+
+interface Props { bahasa: Bahasa }
+const { bahasa } = Astro.props;
+const t = kataKata(bahasa);
+const utama = ambilHalaman('utama', bahasa);
+const tentang = ambilHalaman('tentang', bahasa);
+const kontak = ambilHalaman('kontak', bahasa);
+const proyek = await ambilDaftar('proyek', bahasa);
+const karya = (await ambilDaftar('karya', bahasa)).slice(0, 4);
+const prestasi = await ambilDaftar('prestasi', bahasa);
+const pengalaman = await ambilDaftar('pengalaman', bahasa);
+
+const JUMLAH_DI_BERANDA = 3;
+// Beranda cukup menampilkan satu pengalaman teratas dari tiap jenis.
+const ringkas = urutKategori(pengalaman.map((p) => p.data.jenis), 'pengalaman').map((jenis) => pengalaman.find((p) => p.data.jenis === jenis)).filter((p) => p != null);
+// Kolom gambar di hero berjalan terus, jadi daftarnya diulang sampai cukup panjang.
+const JUMLAH_CUPLIKAN = 5;
+const sumber = proyek.slice(0, JUMLAH_CUPLIKAN);
+const cuplikan = sumber.length ? Array.from({ length: JUMLAH_CUPLIKAN }, (_, i) => sumber[i % sumber.length]!) : [];
+const surel = kontak.email && `mailto:${kontak.email}?subject=${encodeURIComponent(kontak.subjek || '')}`;
+---
+<Kerangka bahasa={bahasa} halaman="beranda">
+  <section class="hero" id="beranda">
+    <div class="lebar">
+      <div class="hero-teks">
+        {utama.tampilkanStatus && utama.status && <p class="status">{utama.status}</p>}
+        <h1>{utama.nama.split(/\s+/).map((kata, i) => <Fragment><span class="kata" style={`--urutan:${i}`}>{kata}</span>{' '}</Fragment>)}</h1>
+        <p class="peran">{utama.peran}</p>
+        <p class="kalimat">{utama.kalimat}</p>
+        <div class="aksi">
+          {utama.cv && <a class="tombol" href={tautan(utama.cv)} download>{t.cv}<Ikon nama="unduh" /></a>}
+          {surel && <a class="tombol garis" href={surel}>{t.surel}<Ikon nama="surat" /></a>}
+        </div>
+        {kontak.linkedinUrl && <p class="sosial"><a href={kontak.linkedinUrl}><Ikon nama="linkedin" />LinkedIn</a></p>}
+      </div>
+      <div class="hero-foto">
+        <Gambar src={utama.foto} alt={`${t.foto} ${utama.nama}`} lebar={440} sizes="(max-width: 860px) 70vw, 440px" loading="eager" class="orang" />
+        {/* Hiasan: semua proyek tetap bisa dibuka dari bagian Proyek, jadi kolom ini dilewati pembaca layar. */}
+        <div class="cuplikan" aria-hidden="true">
+          <div class="jalur">
+            {[...cuplikan, ...cuplikan].map((p) => (
+              <a href={`#proyek-${p.id}`} tabindex="-1">
+                <Gambar src={p.data.sampul} alt="" lebar={240} loading="eager" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="tentang" id="tentang">
+    <div class="lebar">
+      {adaGambar(tentang.foto) && <figure><Gambar src={tentang.foto} alt={`${t.foto} ${utama.nama}`} lebar={360} /></figure>}
+      <div>
+        <h2>{tentang.judul}</h2>
+        <p class="paragraf">{tentang.paragraf}</p>
+        <a class="selengkapnya" href={alamatHalaman('tentang', bahasa)} aria-label={`${t.selengkapnya}: ${t.tentang}`}>{t.selengkapnya}<Ikon nama="panah" /></a>
+      </div>
+      {tentang.alat?.length > 0 && <Alat judul={t.alat} alat={tentang.alat} />}
+    </div>
+  </section>
+
+  {proyek.length > 0 && (
+    <section class="proyek" id="proyek">
+      <div class="lebar">
+        <JudulBagian judul={t.proyekJudul} href={alamatHalaman('proyek', bahasa)} tautan={t.selengkapnya} />
+        <p class="pengantar">{t.proyekTeks}</p>
+        <div class="kisi">{proyek.slice(0, JUMLAH_DI_BERANDA).map((p) => <KartuProyek p={p} bahasa={bahasa} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {karya.length > 0 && (
+    <section class="karya" id="karya">
+      <div class="lebar">
+        <JudulBagian judul={t.karyaJudul} href={alamatHalaman('karya', bahasa)} tautan={t.selengkapnya} />
+        <p class="pengantar">{t.karyaTeks}</p>
+        <div class="galeri-karya">{karya.map((p) => <KartuKarya p={p} bahasa={bahasa} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {ringkas.length > 0 && (
+    <section class="pengalaman" id="pengalaman">
+      <div class="lebar">
+        <JudulBagian judul={t.pengalaman} href={alamatHalaman('pengalaman', bahasa)} tautan={t.selengkapnya} />
+        <ul class="ringkas">
+          {ringkas.map(({ data }) => (
+            <li>
+              <p class="jenis">{terjemah(data.jenis, bahasa, 'pengalaman')}</p>
+              <h3>{data.peran}</h3>
+              <p>{data.organisasi}</p>
+              {data.periode && <p class="periode">{data.periode}</p>}
+              {data.poin[0] && <p class="info">{data.poin[0]}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {prestasi.length > 0 && (
+    <section class="prestasi" id="prestasi">
+      <div class="lebar">
+        <JudulBagian judul={t.prestasiJudul} href={alamatHalaman('prestasi', bahasa)} tautan={t.selengkapnya} />
+        <div class="kisi">{prestasi.slice(0, JUMLAH_DI_BERANDA).map((p) => <KartuPrestasi p={p} bahasa={bahasa} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <Kontak bahasa={bahasa} />
+
+  <Fragment slot="dialog">
+    <DetailProyek proyek={proyek} bahasa={bahasa} />
+    <DetailKarya karya={karya} bahasa={bahasa} />
+    <DetailPrestasi prestasi={prestasi.slice(0, JUMLAH_DI_BERANDA)} bahasa={bahasa} />
+  </Fragment>
+</Kerangka>

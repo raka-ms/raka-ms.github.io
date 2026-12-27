@@ -1,0 +1,51 @@
+{
+  "judul": "Web Store Isfira Jeans",
+  "kategori": "UI/UX",
+  "tahun": "",
+  "sampul": "/src/assets/uploads/sampul-isfira.jpg",
+  "altSampul": "Laptop menampilkan beranda Isfira Jeans di atas halaman produk dan tabel ukuran",
+  "peran": "UI/UX Designer",
+  "tugas": "Merancang alur, tampilan, dan prototipe situs konveksi jeans.",
+  "masalah": "Isfira Konveksi membutuhkan situs yang menjelaskan produk, cara pesan, dan ukuran dalam satu tempat, supaya calon pembeli tidak bingung sebelum menghubungi penjual.",
+  "peranDetail": "Mengerjakan UI/UX dari memahami kebutuhan pengguna sampai prototipe interaktif di Figma.",
+  "proses": [
+    "Memahami kebutuhan calon pembeli dan pemilik usaha dengan metode Design Thinking.",
+    "Menyusun struktur halaman: beranda, tentang, produk, cara order, size chart, transaksi, dan kontak.",
+    "Merancang tampilan bernuansa denim dengan warna biru tua yang konsisten.",
+    "Merangkai semua halaman menjadi prototipe interaktif."
+  ],
+  "hasil": "Rancangan situs lengkap dengan halaman produk, tabel ukuran, dan ajakan memesan lewat WhatsApp, siap diuji sebagai prototipe.",
+  "alat": [
+    "Figma",
+    "Canva"
+  ],
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/isfira-produk.jpg",
+      "keterangan": "Halaman produk"
+    },
+    {
+      "gambar": "/src/assets/uploads/isfira-ukuran.jpg",
+      "keterangan": "Tabel ukuran"
+    },
+    {
+      "gambar": "/src/assets/uploads/isfira-tentang.jpg",
+      "keterangan": "Tentang Isfira"
+    },
+    {
+      "gambar": "/src/assets/uploads/isfira-transaksi.jpg",
+      "keterangan": "Halaman transaksi"
+    },
+    {
+      "gambar": "/src/assets/uploads/isfira-kontak.jpg",
+      "keterangan": "Halaman kontak"
+    }
+  ],
+  "bukti": [
+    {
+      "label": "Lihat desain di Figma",
+      "url": "https://www.figma.com/design/WnPsz1gGYTs4cpJ1Bs3Uq3/website-Isfira-Konveksi"
+    }
+  ],
+  "order": 4
+}

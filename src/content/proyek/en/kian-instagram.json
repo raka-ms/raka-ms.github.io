@@ -1,0 +1,75 @@
+{
+  "judul": "Instagram Content for KIAN Organizer",
+  "altSampul": "Six Instagram feed designs for campus and tournament accounts",
+  "peran": "Graphic Design Intern",
+  "tugas": "Created feeds for four campus and event accounts.",
+  "masalah": "The four accounts, @kuliahbsiaja, @nusamandiri, @bsiflash, and @kreasi_unm, have different audiences. Content had to go out regularly without losing each brand’s character.",
+  "peranDetail": "Developed ideas, concepts, and feed designs with the KIAN creative team during the internship from February to April 2026.",
+  "proses": [
+    "Read the brief and brainstormed with the team.",
+    "Set a visual style for each account: color, typography, and illustration.",
+    "Designed single posts and carousels, from student profiles to tournament promotion.",
+    "Revised designs based on feedback before publishing."
+  ],
+  "hasil": "A series of content for four accounts, each with a recognizable style. Internship completed and certified.",
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/kian-kampus-karier.jpg",
+      "keterangan": "@nusamandiri"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-pray-indonesia.jpg",
+      "keterangan": "@nusamandiri"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-tiga-dampak.jpg",
+      "keterangan": "@nusamandiri"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-delegates.jpg",
+      "keterangan": "@kuliahbsiaja"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-bsiflash-voli.jpg",
+      "keterangan": "@bsiflash"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-bsiflash-orang.jpg",
+      "keterangan": "@bsiflash"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-bsiflash-telepon.jpg",
+      "keterangan": "@bsiflash"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-kreasi-padel.jpg",
+      "keterangan": "@kreasi_unm"
+    },
+    {
+      "gambar": "/src/assets/uploads/kian-kreasi-futsal.jpg",
+      "keterangan": "@kreasi_unm"
+    },
+    {
+      "gambar": "/src/assets/uploads/sertifikat-kian.jpg",
+      "keterangan": "Internship completion certificate"
+    }
+  ],
+  "bukti": [
+    {
+      "label": "@kuliahbsiaja",
+      "url": "https://www.instagram.com/kuliahbsiaja/"
+    },
+    {
+      "label": "@nusamandiri",
+      "url": "https://www.instagram.com/nusamandiri/"
+    },
+    {
+      "label": "@bsiflash",
+      "url": "https://www.instagram.com/bsiflash/"
+    },
+    {
+      "label": "@kreasi_unm",
+      "url": "https://www.instagram.com/kreasi_unm/"
+    }
+  ]
+}

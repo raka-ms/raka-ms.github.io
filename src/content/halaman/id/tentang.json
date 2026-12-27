@@ -1,0 +1,83 @@
+{
+  "judul": "Dari jaringan komputer ke desain digital",
+  "paragraf": "Saya mahasiswa Bisnis Digital di Universitas Nusa Mandiri sejak 2024 dan lulusan SMK Teknik Komputer dan Jaringan. Minat utama saya ada di desain grafis, digital marketing, dan konten media sosial, dengan tujuan karier sebagai Graphic Designer atau Digital Marketer di tim digital dan kreatif. Saya terbiasa mengerjakan desain feed, poster, identitas visual, materi promosi digital, copywriting konten, dan videografi acara, dengan UI/UX sebagai kemampuan pendukung. Dalam bekerja, saya komunikatif, adaptif, senang bekerja sama dalam tim, bisa mengatur waktu, dan mau terus belajar.",
+  "foto": "/src/assets/uploads/foto-tentang.png",
+  "alat": [
+    {
+      "nama": "Adobe Illustrator",
+      "guna": "Logo dan vektor",
+      "logo": "/src/assets/uploads/logo-illustrator.png"
+    },
+    {
+      "nama": "Adobe Photoshop",
+      "guna": "Olah gambar dan mockup",
+      "logo": "/src/assets/uploads/logo-photoshop.png"
+    },
+    {
+      "nama": "Canva",
+      "guna": "Konten media sosial",
+      "logo": "/src/assets/uploads/logo-canva.png"
+    },
+    {
+      "nama": "CapCut",
+      "guna": "Edit video pendek",
+      "logo": "/src/assets/uploads/logo-capcut.png"
+    },
+    {
+      "nama": "Figma",
+      "guna": "UI/UX dan prototipe",
+      "logo": "/src/assets/uploads/logo-figma.png"
+    },
+    {
+      "nama": "Microsoft Office",
+      "guna": "Dokumen dan presentasi",
+      "logo": "/src/assets/uploads/logo-microsoft-office.png"
+    }
+  ],
+  "cerita": "Ketertarikan saya pada dunia digital dimulai di SMK Teknik Komputer dan Jaringan. Di sana saya belajar memasang jaringan sampai menarik kabel fiber optik saat PKL, sekaligus memimpin ICT sekolah yang mengurus percetakan, dokumentasi, dan desain banner.\n\nDi Bisnis Digital Universitas Nusa Mandiri, saya memperdalam desain. Saya membuat konten untuk himpunan, menerima proyek lepas, mengikuti kompetisi UI/UX dan infografis, lalu magang sebagai desainer grafis di KIAN Organizer. Saya juga menjadi bagian dari tim PKM-PM yang menerima pendanaan pada 2026.\n\nSaya mencari tempat untuk terus berkembang sebagai Graphic Designer atau Digital Marketer di tim digital dan kreatif. Kemampuan UI/UX saya menjadi pendukung saat desain perlu masuk ke web atau aplikasi.",
+  "pendidikan": [
+    {
+      "sekolah": "Universitas Nusa Mandiri",
+      "jurusan": "Bisnis Digital",
+      "periode": "2024 - Sekarang"
+    },
+    {
+      "sekolah": "SMKN 1 Cipatujah",
+      "jurusan": "Teknik Komputer dan Jaringan",
+      "periode": "2021 - 2024"
+    }
+  ],
+  "keahlian": [
+    {
+      "nama": "Desain grafis",
+      "isi": "Membuat feed, poster, dan infografis untuk kampus, acara, dan organisasi."
+    },
+    {
+      "nama": "Digital marketing & media sosial",
+      "isi": "Merencanakan dan menerbitkan konten Instagram dan TikTok, serta membuat materi promosi digital untuk kampus, turnamen, dan program PKM-PM."
+    },
+    {
+      "nama": "Identitas visual",
+      "isi": "Merancang logo dan penerapannya di kemasan, merchandise, dan papan nama."
+    },
+    {
+      "nama": "Copywriting konten",
+      "isi": "Meriset topik dan meringkas data menjadi teks yang mudah dibaca."
+    },
+    {
+      "nama": "Videografi acara",
+      "isi": "Mengoperasikan kamera untuk seminar dan forum internasional."
+    },
+    {
+      "nama": "Desain UI/UX",
+      "isi": "Kemampuan pendukung: menyusun alur, tampilan, dan prototipe di Figma, seperti web store Isfira Jeans."
+    }
+  ],
+  "sikap": [
+    "Komunikatif",
+    "Kerja sama tim",
+    "Adaptif",
+    "Manajemen waktu",
+    "Kemauan belajar"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "judul": "PKM-PM EcoWorth",
+  "kategori": "Media kreatif",
+  "tahun": "2026",
+  "sampul": "/src/assets/uploads/sampul-ecoworth.jpg",
+  "altSampul": "Konten Instagram EcoWorth dan tampilan profil akunnya di ponsel",
+  "peran": "Media & Creative",
+  "tugas": "Mengelola media sosial, desain publikasi, dan video rekap.",
+  "masalah": "Program pengabdian tentang eco enzyme ini perlu dipahami warga dan publik luas, sekaligus terdokumentasi rapi sebagai program penerima pendanaan PKM-PM 2026.",
+  "peranDetail": "Bertanggung jawab atas media sosial, desain publikasi, template konten, dan video rekap kegiatan.",
+  "proses": [
+    "Menyusun template konten agar semua unggahan seragam.",
+    "Mendesain konten perkenalan tim, pengenalan program, transisi, dan hasil program.",
+    "Mengedit video rekap kegiatan.",
+    "Mengelola akun Instagram program."
+  ],
+  "hasil": "Program terdokumentasi dari perkenalan sampai penutupan, dan kegiatannya diliput Republika.",
+  "alat": [
+    "Canva",
+    "CapCut"
+  ],
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/ecoworth-tim.jpg",
+      "keterangan": "Perkenalan tim"
+    },
+    {
+      "gambar": "/src/assets/uploads/ecoworth-hasil.jpg",
+      "keterangan": "Hasil program"
+    },
+    {
+      "gambar": "/src/assets/uploads/ecoworth-pengenalan.jpg",
+      "keterangan": "Pengenalan program"
+    },
+    {
+      "gambar": "/src/assets/uploads/ecoworth-publikasi.jpg",
+      "keterangan": "Publikasi media di Republika"
+    },
+    {
+      "gambar": "/src/assets/uploads/ecoworth-transisi.jpg",
+      "keterangan": "Penutupan program"
+    }
+  ],
+  "bukti": [
+    {
+      "label": "@pkmpmecoworth di Instagram",
+      "url": "https://www.instagram.com/pkmpmecoworth/"
+    }
+  ],
+  "order": 2
+}

@@ -1,0 +1,17 @@
+---
+import Video from './Video.astro';
+import type { Video as DataVideo } from '../lib/video';
+import type { Bahasa } from '../lib/konten';
+interface Props { video: { judul: string; video: DataVideo }[]; judul: string; bahasa: Bahasa }
+const { video, judul, bahasa } = Astro.props;
+---
+{video.length > 0 && (
+  <div class:list={['daftar-video', { banyak: video.length > 1 }]}>
+    {video.map((v) => (
+      <div>
+        {v.judul && <h3>{v.judul}</h3>}
+        <Video video={v.video} judul={v.judul ? `${judul}, ${v.judul}` : judul} bahasa={bahasa} />
+      </div>
+    ))}
+  </div>
+)}

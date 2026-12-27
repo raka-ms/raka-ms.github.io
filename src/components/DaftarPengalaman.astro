@@ -1,0 +1,22 @@
+---
+import { ambilDaftar, terjemah, urutKategori, type Bahasa } from '../lib/konten';
+interface Props { bahasa: Bahasa }
+const { bahasa } = Astro.props;
+const pengalaman = await ambilDaftar('pengalaman', bahasa);
+const kelompok = urutKategori(pengalaman.map((p) => p.data.jenis), 'pengalaman')
+  .map((jenis) => ({ jenis, isi: pengalaman.filter((p) => p.data.jenis === jenis) }))
+  .filter((k) => k.isi.length);
+---
+{kelompok.map((k) => (
+  <div class="kelompok">
+    <h2>{terjemah(k.jenis, bahasa, 'pengalaman')}</h2>
+    <ul>
+      {k.isi.map(({ data }) => (
+        <li>
+          <div><h3>{data.peran}</h3><p>{data.organisasi}</p>{data.periode && <p class="periode">{data.periode}</p>}</div>
+          {data.poin.length > 0 && <ul>{data.poin.map((x: string) => <li>{x}</li>)}</ul>}
+        </li>
+      ))}
+    </ul>
+  </div>
+))}

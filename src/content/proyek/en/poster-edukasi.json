@@ -1,0 +1,28 @@
+{
+  "judul": "Public Education Posters",
+  "altSampul": "Three educational infographic posters",
+  "peran": "Designer & Content Writer",
+  "tugas": "Researched, wrote the copy, and designed the infographics.",
+  "masalah": "Topics such as mental health, poverty, and food waste are full of data, so readers skip them easily unless they are condensed.",
+  "peranDetail": "Did the research, processed the data, wrote the copy, and designed the posters.",
+  "proses": [
+    "Gathered material and data for each topic.",
+    "Condensed the content into sections with a clear reading order.",
+    "Designed illustrations, typography, and colors to suit each topic."
+  ],
+  "hasil": "Three infographic posters ready to publish: SMILE, Poverty in Numbers, and Eco Enzyme.",
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/poster-smile.jpg",
+      "keterangan": "Avoid Stress, SMILE Forever"
+    },
+    {
+      "gambar": "/src/assets/uploads/poster-kemiskinan.jpg",
+      "keterangan": "Poverty in Numbers, Hope in Action"
+    },
+    {
+      "gambar": "/src/assets/uploads/poster-eco-enzyme.jpg",
+      "keterangan": "Turn Food Waste into an Environmental Solution"
+    }
+  ]
+}

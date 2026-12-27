@@ -1,0 +1,25 @@
+{
+  "judul": "Dimsenyum Visual Identity",
+  "altSampul": "Mockups of a laptop, book, sign, mug, cap, booth, tote bag, and Dimsenyum packaging",
+  "peran": "Brand Designer",
+  "tugas": "Created the logo and applied it to packaging, apparel, and a booth.",
+  "masalah": "Dimsenyum, a dim sum brand concept, needed a friendly identity that stays recognizable on any medium, from mugs to signage.",
+  "peranDetail": "Designed the logo and all of its applications on mockups.",
+  "proses": [
+    "Explored the character: smiling dim sum.",
+    "Drew the logo and chose red as the main color.",
+    "Applied the logo to packaging, bags, caps, mugs, a booth, signage, and ID cards.",
+    "Checked color and logo size consistency across every medium."
+  ],
+  "hasil": "A consistent visual identity set across ten media.",
+  "galeri": [
+    {
+      "gambar": "/src/assets/uploads/dimsenyum-mockup.jpg",
+      "keterangan": "Applied to packaging and merchandise"
+    },
+    {
+      "gambar": "/src/assets/uploads/dimsenyum-kartu-identitas.jpg",
+      "keterangan": "ID card and lanyard"
+    }
+  ]
+}
