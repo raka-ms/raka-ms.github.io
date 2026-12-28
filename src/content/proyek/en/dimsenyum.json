@@ -1,5 +1,6 @@
 {
   "judul": "Dimsenyum Visual Identity",
+  "video": [],
   "altSampul": "Mockups of a laptop, book, sign, mug, cap, booth, tote bag, and Dimsenyum packaging",
   "peran": "Brand Designer",
   "tugas": "Created the logo and applied it to packaging, apparel, and a booth.",
@@ -14,12 +15,41 @@
   "hasil": "A consistent visual identity set across ten media.",
   "galeri": [
     {
-      "gambar": "/src/assets/uploads/dimsenyum-mockup.jpg",
-      "keterangan": "Applied to packaging and merchandise"
+      "gambar": "/src/assets/uploads/1.png",
+      "keterangan": "Final Project Results of Graphic Design Assignment"
     },
     {
-      "gambar": "/src/assets/uploads/dimsenyum-kartu-identitas.jpg",
-      "keterangan": "ID card and lanyard"
+      "gambar": "/src/assets/uploads/2.png",
+      "keterangan": "Background"
+    },
+    {
+      "gambar": "/src/assets/uploads/4.png",
+      "keterangan": "Initial Sketches"
+    },
+    {
+      "gambar": "/src/assets/uploads/5.png",
+      "keterangan": "Logo Philosophy"
+    },
+    {
+      "gambar": "/src/assets/uploads/6.png",
+      "keterangan": "Initial Visual Concepts"
+    },
+    {
+      "gambar": "/src/assets/uploads/7.png",
+      "keterangan": "Typography"
+    },
+    {
+      "gambar": "/src/assets/uploads/8.png",
+      "keterangan": "Color Palette"
+    },
+    {
+      "gambar": "/src/assets/uploads/9.png",
+      "keterangan": "Logo Variations"
+    },
+    {
+      "gambar": "/src/assets/uploads/10.png",
+      "keterangan": "Logo Mockups"
     }
-  ]
+  ],
+  "bukti": []
 }
