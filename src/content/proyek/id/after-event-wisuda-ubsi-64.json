@@ -1,8 +1,39 @@
 {
+  "order": 8,
   "judul": "After Event Wisuda UBSI ke-64",
   "kategori": "Videografi",
   "tahun": "2026",
-  "sampul": "",
+  "video": [
+    {
+      "judul": "15 November 2026",
+      "tautan": "https://www.instagram.com/share/BnIgoH-pKQ"
+    },
+    {
+      "judul": "16 November 2026",
+      "tautan": "https://www.instagram.com/share/GKIPd3PZU"
+    },
+    {
+      "judul": "17 November 2026",
+      "tautan": "https://www.instagram.com/share/EHIzrZHe_"
+    },
+    {
+      "judul": "18 November 2026",
+      "tautan": "https://www.instagram.com/share/Fc5XlWNKP"
+    },
+    {
+      "judul": "19 November 2026",
+      "tautan": "https://www.instagram.com/share/EVBKtgdUc"
+    },
+    {
+      "judul": "20 November 2026",
+      "tautan": "https://www.instagram.com/share/JbBAW0jqf"
+    },
+    {
+      "judul": "21 November 2026",
+      "tautan": "https://www.instagram.com/share/ENvEisH3p"
+    }
+  ],
+  "sampul": "/src/assets/uploads/WhatsApp Image 2026-12-28 at 9.31.02 PM.jpeg",
   "altSampul": "",
   "peran": "Videografer & Video Editor",
   "tugas": "Merekam acara wisuda dan mengedit video after event setiap hari.",
@@ -10,38 +41,9 @@
   "peranDetail": "Mengambil video selama wisuda pada 15 sampai 21 November 2026 dan mengedit sendiri video after event untuk tiap harinya.",
   "proses": [],
   "hasil": "",
-  "alat": [],
-  "galeri": [],
-  "video": [
-    {
-      "judul": "15 November 2026",
-      "tautan": ""
-    },
-    {
-      "judul": "16 November 2026",
-      "tautan": ""
-    },
-    {
-      "judul": "17 November 2026",
-      "tautan": ""
-    },
-    {
-      "judul": "18 November 2026",
-      "tautan": ""
-    },
-    {
-      "judul": "19 November 2026",
-      "tautan": ""
-    },
-    {
-      "judul": "20 November 2026",
-      "tautan": ""
-    },
-    {
-      "judul": "21 November 2026",
-      "tautan": ""
-    }
+  "alat": [
+    "Capcut"
   ],
-  "bukti": [],
-  "order": 8
+  "galeri": [],
+  "bukti": []
 }
