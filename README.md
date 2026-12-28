@@ -25,7 +25,7 @@ Yang dibutuhkan: [Node.js](https://nodejs.org) versi 24 atau lebih baru, [Git](h
    - Menambah: klik **New**, isi, lalu **Save**.
    - Mengubah: klik judulnya, ubah, lalu **Save**.
    - Menghapus: centang, lalu **Delete**.
-   - Mengatur urutan: klik **Reorder**. Tiga proyek, empat karya, dan tiga prestasi teratas, serta satu pengalaman teratas dari tiap jenis, tampil di beranda.
+   - Mengatur urutan: klik **Reorder**. Tiga proyek, satu baris karya (sampai empat, karya mendatar memakai dua tempat), dan tiga prestasi teratas, serta satu pengalaman teratas dari tiap jenis, tampil di beranda.
 4. Muat ulang web untuk melihat hasilnya.
 
 Judul bagian, nama menu, dan tulisan tombol ada di **Teks tampilan**. Daftar kategori ada di **Kategori**. Bagian yang tidak punya isi otomatis disembunyikan.
@@ -45,9 +45,9 @@ Gambar yang tautannya mati diganti kotak keterangan, dan susunan halaman tetap r
 
 ### Video lewat tautan
 
-Di Proyek, buka isian **Video**, lalu tempel tautannya di **Tautan atau kode embed**. Satu proyek boleh berisi beberapa video. Di Karya, tempel gambar maupun video di isian **Tautan gambar atau video**, satu per baris. Jenis dan ukurannya dikenali otomatis. Proyek tanpa gambar sampul dan tanpa tautan video belum muncul di web.
+Di Proyek, buka isian **Video**, lalu tempel tautannya di **Tautan atau kode embed**. Satu proyek boleh berisi beberapa video. Di Karya, tempel gambar maupun video di isian **Tautan gambar atau video**, satu per baris. Jenis dan ukurannya dikenali otomatis. Ukuran apa pun boleh, misalnya 3:4, 4:5, 16:9, 9:16, atau A3: kartunya dibuat setinggi yang lain, dan karyanya tampil utuh saat dibuka. Proyek tanpa gambar sampul dan tanpa tautan video belum muncul di web.
 
-Tautannya boleh dari YouTube, Instagram, TikTok, Google Drive, atau Vimeo. Untuk TikTok, pakai tautan lengkap yang memuat `/video/` dan angka. Untuk Google Drive, ubah akses ke **Anyone with the link**.
+Tautannya boleh dari YouTube, Instagram, TikTok, Google Drive, atau Vimeo. Untuk Instagram dan TikTok, akunnya harus publik. Tautan pendek dari tombol Bagikan dibaca saat web dibangun. Kalau videonya tidak muncul, pakai tautan lengkapnya, yang memuat `/reel/` atau `/video/`. Instagram sering hanya menampilkan tombol **Watch on Instagram**, dan itu tidak bisa diubah dari web ini. Supaya video diputar langsung di web, unggah ke YouTube sebagai **Unlisted** dan pakai tautannya. Di Karya, tempel juga tautan Instagram di baris berikutnya. Videonya diputar dari YouTube, dan di bawahnya muncul tautan **Lihat postingan aslinya di Instagram**. Untuk Google Drive, ubah akses ke **Anyone with the link**.
 
 ## Menerbitkan dengan GitHub Pages
 

@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import { alamatGambar, cariGambar, gambarLuar } from '../lib/gambar';
+import { tautan } from '../lib/konten';
 
 interface Props { src?: string; alt: string; lebar: number; sizes?: string; loading?: 'lazy' | 'eager'; class?: string; style?: string }
 const { src, alt, lebar, sizes, loading = 'lazy', class: kelas, style } = Astro.props;
 const gambar = cariGambar(src);
 const luar = gambarLuar(src);
-const [pertama, cadangan] = luar ? alamatGambar(luar) : [];
+const [pertama, cadangan] = luar ? alamatGambar(luar) : src?.startsWith('/sampul/') ? [tautan(src)] : [];
 const maks = gambar ? Math.min(gambar.width, lebar * 2) : 0;
 const widths = [...new Set([Math.min(maks, Math.round(lebar / 2)), Math.min(maks, lebar), maks])];
 ---

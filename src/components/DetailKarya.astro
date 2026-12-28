@@ -7,11 +7,12 @@ import { kataKata, terjemah, type Bahasa } from '../lib/konten';
 interface Props { karya: { id: string; data: any }[]; bahasa: Bahasa }
 const { karya, bahasa } = Astro.props;
 const t = kataKata(bahasa);
-// Gambar dibatasi tingginya supaya terlihat utuh dan tidak pecah karena terlalu diperbesar.
+// Tinggi gambar dibatasi, juga oleh tinggi layar, supaya terlihat utuh tanpa digulir dan tidak pecah karena terlalu diperbesar.
 const ukuran = (path: string) => {
   const g = cariGambar(path);
-  if (!g) return 'width: auto; max-width: 100%; max-height: 640px';
-  return `width: min(100%, ${Math.round(Math.min(640, g.height * 1.35) * (g.width / g.height))}px)`;
+  if (!g) return 'width: auto; max-width: 100%; max-height: min(640px, 100dvh - 220px)';
+  const rasio = g.width / g.height;
+  return `width: min(100%, ${Math.round(Math.min(640, g.height * 1.35) * rasio)}px, (100dvh - 220px) * ${rasio.toFixed(3)})`;
 };
 ---
 {karya.map(({ id, data }) => {
@@ -28,9 +29,12 @@ const ukuran = (path: string) => {
         <h2 id={`judul-karya-${id}`}>{data.judul}</h2>
         {data.klien && <p class="info">{t.klien} {data.klien}</p>}
         {data.keterangan && <p class="uraian">{data.keterangan}</p>}
-        {data.video.map((v: any) => <Video video={v} judul={data.judul} bahasa={bahasa} />)}
+        {data.video.map((v: any) => <Video video={v} judul={data.judul} bahasa={bahasa} tanpaTautan={!!v.sumber && data.postingan.length > 0} />)}
+        {data.postingan.map((v: any) => (
+          <p class="bukti tautan-video"><a href={v.asli} target="_blank" rel="noopener">{t.lihatAsli} Instagram<Ikon nama="keluar" /></a></p>
+        ))}
         {gambar.map((g: string, i: number) => (
-          <Gambar src={g} alt={gambar.length > 1 ? `${data.judul}, ${i + 1}` : data.judul} lebar={640} class="utuh" style={ukuran(g)} />
+          <div class="bingkai"><Gambar src={g} alt={gambar.length > 1 ? `${data.judul}, ${i + 1}` : data.judul} lebar={640} class="utuh" style={ukuran(g)} /></div>
         ))}
       </div>
     </dialog>

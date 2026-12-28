@@ -2,13 +2,13 @@
 import Ikon from './Ikon.astro';
 import type { Video } from '../lib/video';
 import { kataKata, type Bahasa } from '../lib/konten';
-interface Props { video: Video; judul: string; bahasa: Bahasa }
-const { video, judul, bahasa } = Astro.props;
+interface Props { video: Video; judul: string; bahasa: Bahasa; tanpaTautan?: boolean }
+const { video, judul, bahasa, tanpaTautan } = Astro.props;
 ---
 {/* Pemutar baru dimuat oleh situs.ts saat jendela detail dibuka, dan dilepas saat ditutup. */}
 {video.sumber && (
   <div class:list={['video', { tegak: video.tegak, instagram: video.layanan === 'Instagram' }]}>
-    <iframe loading="lazy" data-src={video.sumber} title={judul} allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <iframe loading="lazy" data-src={video.sumber} title={judul} allow="autoplay; encrypted-media; fullscreen; picture-in-picture; web-share" allowfullscreen scrolling={video.layanan === 'Instagram' ? 'no' : undefined} referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
 )}
-<p class="bukti tautan-video"><a href={video.asli} target="_blank" rel="noopener">{kataKata(bahasa).bukaVideo} {video.layanan}<Ikon nama="keluar" /></a></p>
+{!tanpaTautan && <p class="bukti tautan-video"><a href={video.asli} target="_blank" rel="noopener">{kataKata(bahasa).bukaVideo} {video.layanan}<Ikon nama="keluar" /></a></p>}

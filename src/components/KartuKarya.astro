@@ -8,11 +8,12 @@ const t = kataKata(bahasa);
 const putar = data.video.some((v: any) => !v.unggahan);
 const lebar = data.mendatar;
 ---
-<article class:list={['petak', { lebar2: lebar, layar: data.layar }]} data-saring={data.kategori}>
+<article class:list={['petak', data.isi, { lebar2: lebar }]} data-saring={data.kategori}>
   <a class="sampul" href={`#karya-${id}`} aria-label={`${putar ? t.putar : t.detail}: ${data.judul}`}>
     {data.sampul
       ? <Gambar src={data.sampul} alt="" lebar={lebar ? 580 : 280} sizes={lebar ? '(max-width: 700px) 92vw, 580px' : '(max-width: 700px) 46vw, 280px'} />
       : <span class="kosong">{data.video[0]?.layanan ?? data.judul}</span>}
+    {data.sampul && data.isi === 'utuh' && <Gambar src={data.sampul} alt="" lebar={40} class="latar" />}
     {putar && <span class="putar"><Ikon nama="putar" /></span>}
   </a>
   <h3>{data.judul}</h3>

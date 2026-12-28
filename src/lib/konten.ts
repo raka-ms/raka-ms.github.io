@@ -1,7 +1,6 @@
 import { getCollection } from 'astro:content';
 import { adaGambar } from './gambar';
-import { bacaMedia, rasioGambar } from './media';
-import { bacaVideo } from './video';
+import { aturBingkai, bacaMedia, kenaliVideo, rasioGambar } from './media';
 
 export type Bahasa = 'id' | 'en';
 
@@ -17,9 +16,9 @@ export function ambilHalaman(nama: string, bahasa: Bahasa): Record<string, any> 
   return bahasa === 'id' ? baca('id')! : gabung(baca('id')!, baca('en'));
 }
 
-/** Membaca video proyek. Proyek tanpa gambar sampul memakai sampul video YouTube pertamanya. */
-const siapkanProyek = (data: any) => {
-  const video = data.video.map((v: any) => ({ judul: v.judul, video: bacaVideo(v.tautan) })).filter((v: any) => v.video);
+/** Membaca video proyek. Proyek tanpa gambar sampul memakai sampul video pertamanya. */
+const siapkanProyek = async (data: any) => {
+  const video = (await Promise.all(data.video.map(async (v: any) => ({ judul: v.judul, video: await kenaliVideo(v.tautan) })))).filter((v: any) => v.video);
   const otomatis = !adaGambar(data.sampul);
   return { ...data, video, sampulOtomatis: otomatis, sampul: otomatis ? video.find((v: any) => v.video.sampul)?.video.sampul ?? '' : data.sampul };
 };
@@ -28,11 +27,13 @@ const siapkanProyek = (data: any) => {
 const siapkanKarya = async (data: any) => {
   const media = await bacaMedia(data.video, data.kategori);
   const gambar = [...data.gambar.filter(adaGambar), ...media.gambar];
-  const sampul = gambar[0] ?? media.video.find((v) => v.sampul)?.sampul ?? '';
   const utama = media.video[0];
-  // Sampul YouTube dan Drive bisa berpinggiran hitam, jadi video mendatar selalu dipotong 16:9.
-  const layar = !gambar.length && !!utama?.sumber && !utama.tegak;
-  return { ...data, gambar, video: media.video, sampul, layar, mendatar: layar || ((await rasioGambar(sampul)) ?? 1) > 1.45 };
+  // Untuk video tegak, sampul dari Instagram lebih pas daripada sampul YouTube yang mendatar.
+  const video = utama?.tegak ? [...media.postingan, ...media.video] : media.video;
+  const sampul = gambar[0] ?? video.find((v) => v.sampul)?.sampul ?? '';
+  // Sampul yang diunggah sendiri diperlakukan seperti gambar biasa, kecuali untuk video tegak.
+  const bingkai = aturBingkai(await rasioGambar(sampul), gambar.length && !utama?.tegak ? undefined : utama);
+  return { ...data, gambar, video: media.video, postingan: media.postingan, sampul, ...bingkai };
 };
 
 export async function ambilDaftar(nama: 'proyek' | 'karya' | 'pengalaman' | 'prestasi', bahasa: Bahasa) {
@@ -61,7 +62,7 @@ const kamus = {
     prestasi: 'Prestasi', kontak: 'Kontak', cv: 'Download CV', surel: 'Hubungi lewat email',
     alat: 'Tools yang saya pakai', proyekJudul: 'Proyek pilihan', proyekTeks: 'Klik gambar untuk membaca masalah, proses, dan hasilnya.',
     detail: 'Lihat detail', peran: 'Peran', tugas: 'Tugas', selengkapnya: 'Selengkapnya', kembali: 'Beranda', semua: 'Semua', semuaProyek: 'Semua proyek',
-    prestasiJudul: 'Prestasi dan sertifikat', lihatSertifikat: 'Lihat sertifikat', pendidikan: 'Pendidikan', keahlian: 'Keahlian', sikap: 'Cara kerja', penyelenggara: 'Penyelenggara', jenis: 'Jenis', tahun: 'Tahun', keterangan: 'Keterangan', ukuranPenuh: 'Buka gambar ukuran penuh', karyaJudul: 'Pilihan karya', karyaTeks: 'Desain dan video dari berbagai proyek. Klik untuk melihat lebih dekat.', semuaKarya: 'Semua karya', klien: 'Untuk', putar: 'Putar video', bukaVideo: 'Buka video di',
+    prestasiJudul: 'Prestasi dan sertifikat', lihatSertifikat: 'Lihat sertifikat', pendidikan: 'Pendidikan', keahlian: 'Keahlian', sikap: 'Cara kerja', penyelenggara: 'Penyelenggara', jenis: 'Jenis', tahun: 'Tahun', keterangan: 'Keterangan', ukuranPenuh: 'Buka gambar ukuran penuh', karyaJudul: 'Pilihan karya', karyaTeks: 'Desain dan video dari berbagai proyek. Klik untuk melihat lebih dekat.', semuaKarya: 'Semua karya', klien: 'Untuk', putar: 'Putar video', bukaVideo: 'Buka video di', lihatAsli: 'Lihat postingan aslinya di',
     atas: 'Kembali ke atas', salinTautan: 'Salin tautan', tutup: 'Tutup', masalah: 'Masalah', proses: 'Proses', hasil: 'Hasil', bukti: 'Bukti',
     tersalin: 'Tersalin', gagal: 'Gagal menyalin', gambarGagal: 'Gambar tidak bisa dimuat', foto: 'Foto',
   },
@@ -70,7 +71,7 @@ const kamus = {
     prestasi: 'Achievements', kontak: 'Contact', cv: 'Download CV', surel: 'Contact by email',
     alat: 'Tools I use', proyekJudul: 'Selected projects', proyekTeks: 'Click an image to read the problem, process, and result.',
     detail: 'View details', peran: 'Role', tugas: 'Tasks', selengkapnya: 'See more', kembali: 'Home', semua: 'All', semuaProyek: 'All projects',
-    prestasiJudul: 'Achievements and certificates', lihatSertifikat: 'View certificate', pendidikan: 'Education', keahlian: 'Skills', sikap: 'Work style', penyelenggara: 'Organizer', jenis: 'Type', tahun: 'Year', keterangan: 'Details', ukuranPenuh: 'Open full-size image', karyaJudul: 'Selected work', karyaTeks: 'Designs and videos from different projects. Click for a closer look.', semuaKarya: 'All works', klien: 'For', putar: 'Play video', bukaVideo: 'Open video on',
+    prestasiJudul: 'Achievements and certificates', lihatSertifikat: 'View certificate', pendidikan: 'Education', keahlian: 'Skills', sikap: 'Work style', penyelenggara: 'Organizer', jenis: 'Type', tahun: 'Year', keterangan: 'Details', ukuranPenuh: 'Open full-size image', karyaJudul: 'Selected work', karyaTeks: 'Designs and videos from different projects. Click for a closer look.', semuaKarya: 'All works', klien: 'For', putar: 'Play video', bukaVideo: 'Open video on', lihatAsli: 'View the original post on',
     atas: 'Back to top', salinTautan: 'Copy link', tutup: 'Close', masalah: 'Problem', proses: 'Process', hasil: 'Result', bukti: 'Proof',
     tersalin: 'Copied', gagal: 'Could not copy', gambarGagal: 'Image could not be loaded', foto: 'Photo of',
   },

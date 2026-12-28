@@ -21,7 +21,14 @@ const utama = ambilHalaman('utama', bahasa);
 const tentang = ambilHalaman('tentang', bahasa);
 const kontak = ambilHalaman('kontak', bahasa);
 const proyek = await ambilDaftar('proyek', bahasa);
-const karya = (await ambilDaftar('karya', bahasa)).slice(0, 4);
+// Karya mendatar memakai dua kolom, jadi yang dipilih adalah karya teratas yang pas mengisi satu baris.
+let sisaKolom = 4;
+const karya = (await ambilDaftar('karya', bahasa)).filter(({ data }) => {
+  const kolom = data.mendatar ? 2 : 1;
+  if (kolom > sisaKolom) return false;
+  sisaKolom -= kolom;
+  return true;
+});
 const prestasi = await ambilDaftar('prestasi', bahasa);
 const pengalaman = await ambilDaftar('pengalaman', bahasa);
 
@@ -90,7 +97,7 @@ const surel = kontak.email && `mailto:${kontak.email}?subject=${encodeURICompone
       <div class="lebar">
         <JudulBagian judul={t.karyaJudul} href={alamatHalaman('karya', bahasa)} tautan={t.selengkapnya} />
         <p class="pengantar">{t.karyaTeks}</p>
-        <div class="galeri-karya">{karya.map((p) => <KartuKarya p={p} bahasa={bahasa} />)}</div>
+        <div class="galeri-karya sebaris">{karya.map((p) => <KartuKarya p={p} bahasa={bahasa} />)}</div>
       </div>
     </section>
   )}

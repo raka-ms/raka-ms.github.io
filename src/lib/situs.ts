@@ -67,9 +67,10 @@ $$<HTMLElement>(bergerak).forEach((el) => {
 
 // Gambar dari tautan yang sudah mati diganti supaya susunan halaman tetap rapi.
 const gantiGambar = (img: HTMLImageElement) => {
+  if (img.matches('.latar')) { img.remove(); return; }
   if (img.dataset.cadangan) { img.src = img.dataset.cadangan; delete img.dataset.cadangan; return; }
   const wadah = img.closest('.sampul, .cuplikan a, .alat li');
-  if (!wadah) { (img.closest('figure') ?? img).remove(); return; }
+  if (!wadah) { (img.closest('figure, .bingkai') ?? img).remove(); return; }
   const isi = document.createElement('span');
   const alat = wadah.matches('.alat li');
   isi.className = alat ? 'inisial' : 'kosong';
@@ -106,6 +107,16 @@ const buka = async (d: HTMLDialogElement) => {
   // Alamat bisa berubah selagi animasi berjalan, misalnya tombol kembali ditekan cepat.
   if (location.hash !== `#${d.id}`) tutup(d);
 };
+
+// Pemutar Instagram mengabarkan tingginya sendiri, jadi tidak perlu gulir kedua di dalam jendela detail.
+addEventListener('message', (e) => {
+  if (e.origin !== 'https://www.instagram.com' || typeof e.data !== 'string') return;
+  const wadah = $$<HTMLIFrameElement>('.video.instagram iframe').find((v) => v.contentWindow === e.source)?.parentElement;
+  let pesan;
+  try { pesan = JSON.parse(e.data); } catch { return; }
+  const tinggi = Number(pesan?.details?.height);
+  if (wadah && pesan.type === 'MEASURE' && tinggi > 200 && tinggi < 2000) wadah.style.height = `${tinggi}px`;
+});
 
 const tutup = async (d: HTMLDialogElement) => {
   if (!d.open || d.dataset.sibuk) return;
