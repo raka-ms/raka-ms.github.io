@@ -1,5 +1,6 @@
 {
   "judul": "Talk-in Web",
+  "video": [],
   "altSampul": "Talk-in concept poster with several phone screens",
   "peran": "UI/UX Designer & Team Lead",
   "tugas": "Designed a safe digital space to share stories and learn about emotions.",
@@ -19,5 +20,10 @@
       "keterangan": "Talk-in concept poster"
     }
   ],
-  "bukti": []
+  "bukti": [
+    {
+      "label": "Video Talk-in",
+      "url": "https://youtu.be/XKB8P-5kxxo?si=sFbqelH_Jx9Pk2Ju"
+    }
+  ]
 }

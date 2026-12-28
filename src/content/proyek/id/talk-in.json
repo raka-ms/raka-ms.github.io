@@ -1,4 +1,5 @@
 {
+  "order": 4.5,
   "judul": "Web Talk-in",
   "kategori": "UI/UX",
   "tahun": "2025",
@@ -22,13 +23,23 @@
     "Test: menguji purwarupa bersama pengguna."
   ],
   "hasil": "Rancangan Talk-in dengan komunitas, konsultasi profesional, chatbot AI, dan mood tracker, disajikan dalam poster GEMASTIK XVIII.",
-  "alat": [],
+  "alat": [
+    "Figma",
+    "Canva",
+    "Adobe Ilustrator",
+    "Adobe Photoshop",
+    "Capcut"
+  ],
   "galeri": [
     {
       "gambar": "/src/assets/uploads/poster-aplikasi.jpg",
       "keterangan": "Poster rancangan Talk-in"
     }
   ],
-  "bukti": [],
-  "order": 4.5
+  "bukti": [
+    {
+      "label": "Video Talk-in",
+      "url": "https://youtu.be/XKB8P-5kxxo?si=sFbqelH_Jx9Pk2Ju"
+    }
+  ]
 }
