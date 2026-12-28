@@ -1,12 +1,12 @@
 {
-  "judul": "Apakah Harus Jadi Orang Have?",
+  "order": 13,
+  "video": "",
+  "judul": "Apakah Harus Jadi Orang Have???",
   "kategori": "Feed Instagram",
-  "klien": "@bsiflash",
-  "tahun": "2026",
   "gambar": [
     "/src/assets/uploads/kian-bsiflash-orang.jpg"
   ],
-  "video": "",
-  "keterangan": "",
-  "order": 13
+  "klien": "@bsiflash",
+  "tahun": "2026",
+  "keterangan": ""
 }
