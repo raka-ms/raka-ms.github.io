@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { imageMetadata, inferRemoteSize } from 'astro/assets/utils';
+import { imageMetadata } from 'astro/assets/utils';
 import { alamatGambar, cariGambar, gambarLuar } from './gambar';
 import { bacaVideo, type Video } from './video';
 
@@ -29,7 +29,6 @@ export function pisahTautan(isi: string): string[] {
   return [...new Set(hasil.filter((u) => URL.canParse(u)))];
 }
 
-const tunggu = <T>(janji: Promise<T>, ms: number) => Promise.race([janji, new Promise<undefined>((r) => setTimeout(r, ms))]);
 const sekali = <T>(kerja: (kunci: string) => Promise<T>) => {
   const simpanan = new Map<string, Promise<T>>();
   return (kunci: string) => simpanan.get(kunci) ?? simpanan.set(kunci, kerja(kunci)).get(kunci)!;
@@ -92,6 +91,8 @@ const sudahDikabari = new Set<string>();
 export async function kenaliVideo(tautan?: string): Promise<Video | undefined> {
   const video = bacaVideo(tautan);
   if (!video || !URL.canParse(video.asli)) return video;
+  // Tautan Drive tidak menyebut bentuk videonya, jadi dibaca dari sampulnya.
+  if (video.layanan === 'Google Drive') return { ...video, tegak: ((await rasioGambar(video.sampul)) ?? 1) < 0.9 };
   const pendek = !video.sumber && tautanPendek(video.asli);
   if (!pendek && !['Instagram', 'TikTok'].includes(video.layanan)) return video;
   const isi = await intip(video.asli);
@@ -141,8 +142,26 @@ export async function bacaMedia(isi: string, kategori: string): Promise<Media> {
   return media;
 }
 
+/** Mengubah tautan apa pun (gambar, video, atau halaman situs) menjadi alamat gambar sampul. */
+export const kenaliSampul = sekali(async (isi: string) => {
+  const media = await bacaMedia(isi, '');
+  if (media.gambar[0]) return media.gambar[0];
+  const video = media.video[0];
+  // Sampul dari halaman situs bisa kedaluwarsa, jadi salinannya ikut diterbitkan.
+  if (video?.unggahan && gambarLuar(video.sampul)) return salinSampul(video.sampul!);
+  if (!video?.sampul && isi.trim()) console.warn(`Sampul dari ${isi.trim()} tidak ditemukan. Pakai tautan gambarnya langsung, atau pastikan bisa dibuka tanpa login.`);
+  return video?.sampul ?? '';
+});
+
 const ukuranLuar = sekali(async (tautan: string) => {
-  try { return await tunggu(inferRemoteSize(alamatGambar(tautan)[0]), 8000); } catch { return undefined; }
+  // Google Drive dan Dropbox mengalihkan ke alamat lain, jadi gambarnya dibaca langsung.
+  for (const alamat of alamatGambar(tautan)) {
+    try {
+      const jawaban = await fetch(alamat, { signal: AbortSignal.timeout(8000) });
+      if (jawaban.ok && jawaban.headers.get('content-type')?.startsWith('image/')) return await imageMetadata(new Uint8Array(await jawaban.arrayBuffer()));
+    } catch { /* coba alamat berikutnya */ }
+  }
+  return undefined;
 });
 
 /** Bingkai kartu di halaman Karya: 3:4 untuk karya tegak, dan dua kali lebih lebar untuk karya mendatar. */

@@ -13,7 +13,7 @@ const json = (nama: string) => glob({ pattern: '{id,en}/*.json', base: `./src/co
 const proyek = defineCollection({
   loader: json('proyek'),
   schema: z.object({
-    judul: teks, kategori: teks, tahun: teks, sampul: teks, altSampul: teks,
+    judul: teks, kategori: teks, tahun: teks, tautanSampul: teks, sampul: teks, altSampul: teks,
     peran: teks, tugas: teks, masalah: teks, peranDetail: teks,
     proses: daftarTeks, hasil: teks, alat: daftarTeks,
     galeri: daftar(z.object({ gambar: teks, keterangan: teks })),

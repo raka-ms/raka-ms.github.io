@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
-import { adaGambar } from './gambar';
-import { aturBingkai, bacaMedia, kenaliVideo, rasioGambar } from './media';
+import { adaGambar, gambarLuar } from './gambar';
+import { aturBingkai, bacaMedia, kenaliSampul, kenaliVideo, rasioGambar } from './media';
 
 export type Bahasa = 'id' | 'en';
 
@@ -19,8 +19,11 @@ export function ambilHalaman(nama: string, bahasa: Bahasa): Record<string, any> 
 /** Membaca video proyek. Proyek tanpa gambar sampul memakai sampul video pertamanya. */
 const siapkanProyek = async (data: any) => {
   const video = (await Promise.all(data.video.map(async (v: any) => ({ judul: v.judul, video: await kenaliVideo(v.tautan) })))).filter((v: any) => v.video);
-  const otomatis = !adaGambar(data.sampul);
-  return { ...data, video, sampulOtomatis: otomatis, sampul: otomatis ? video.find((v: any) => v.video.sampul)?.video.sampul ?? '' : data.sampul };
+  // Tautan sampul lebih diutamakan daripada unggahan. Kalau tidak terbaca, unggahannya tetap dipakai.
+  const unggahan = adaGambar(data.sampul) ? data.sampul : '';
+  const sampul = (await kenaliSampul(data.tautanSampul)) || (gambarLuar(unggahan) && (await kenaliSampul(unggahan))) || unggahan;
+  const otomatis = !sampul;
+  return { ...data, video, sampulOtomatis: otomatis, sampul: otomatis ? video.find((v: any) => v.video.sampul)?.video.sampul ?? '' : sampul, sampulTegak: !otomatis && ((await rasioGambar(sampul)) ?? 1.5) < 1.2 };
 };
 
 /** Menyatukan gambar unggahan dan tautan. Gambar pertama, atau sampul videonya, jadi gambar kartu. */

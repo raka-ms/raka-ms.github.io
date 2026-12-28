@@ -17,7 +17,9 @@ const t = kataKata(bahasa);
     </div>
     <div class="detail-isi">
       <h2 id={`judul-${id}`}>{data.judul}</h2>
-      {data.sampulOtomatis ? <DaftarVideo video={data.video} judul={data.judul} bahasa={bahasa} /> : <Gambar src={data.sampul} alt={data.altSampul || data.judul} lebar={900} sizes="(max-width: 960px) 92vw, 900px" />}
+      {data.sampulOtomatis ? <DaftarVideo video={data.video} judul={data.judul} bahasa={bahasa} /> : data.sampulTegak
+        ? <div class="bingkai"><Gambar src={data.sampul} alt={data.altSampul || data.judul} lebar={640} style="width: auto; max-width: 100%; max-height: min(640px, 100dvh - 220px)" /></div>
+        : <Gambar src={data.sampul} alt={data.altSampul || data.judul} lebar={900} sizes="(max-width: 960px) 92vw, 900px" />}
       <div class="cerita">
         {data.masalah && <section><h3>{t.masalah}</h3><p>{data.masalah}</p></section>}
         {(data.peranDetail || data.peran) && <section><h3>{t.peran}</h3><p><strong>{data.peran}.</strong> {data.peranDetail}</p></section>}

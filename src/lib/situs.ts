@@ -80,6 +80,17 @@ const gantiGambar = (img: HTMLImageElement) => {
 document.addEventListener('error', (e) => { if (e.target instanceof HTMLImageElement) gantiGambar(e.target); }, true);
 $$<HTMLImageElement>('img').forEach((img) => { if (img.complete && img.currentSrc && !img.naturalWidth) gantiGambar(img); });
 
+// Cadangan kalau bentuk video belum terbaca saat web dibangun: sampul yang tegak berarti videonya tegak.
+const cekTegak = (img: HTMLImageElement) => {
+  const kartu = img.closest<HTMLElement>('.petak.layar');
+  if (!kartu || img.naturalHeight <= img.naturalWidth) return;
+  kartu.classList.replace('layar', 'video-tegak');
+  kartu.classList.remove('lebar2');
+  document.getElementById($('a', kartu)!.getAttribute('href')!.slice(1))?.querySelector('.video')?.classList.add('tegak');
+};
+document.addEventListener('load', (e) => { if (e.target instanceof HTMLImageElement) cekTegak(e.target); }, true);
+$$<HTMLImageElement>('.petak.layar img').forEach((img) => { if (img.complete) cekTegak(img); });
+
 // Detail proyek dan sertifikat. Tiap detail punya alamat sendiri, contoh: #proyek-isfira-jeans
 const gambarKartu = (id: string) => {
   const img = $$<HTMLImageElement>(`:is(.kartu, .petak) a[href="#${id}"] img`)[0];

@@ -28,11 +28,12 @@ const ukuran = (path: string) => {
       <div class="detail-isi">
         <h2 id={`judul-karya-${id}`}>{data.judul}</h2>
         {data.klien && <p class="info">{t.klien} {data.klien}</p>}
-        {data.keterangan && <p class="uraian">{data.keterangan}</p>}
-        {data.video.map((v: any) => <Video video={v} judul={data.judul} bahasa={bahasa} tanpaTautan={!!v.sumber && data.postingan.length > 0} />)}
+        {/* Di atas videonya, supaya terlihat tanpa menggulir di layar yang pendek. */}
         {data.postingan.map((v: any) => (
           <p class="bukti tautan-video"><a href={v.asli} target="_blank" rel="noopener">{t.lihatAsli} Instagram<Ikon nama="keluar" /></a></p>
         ))}
+        {data.keterangan && <p class="uraian">{data.keterangan}</p>}
+        {data.video.map((v: any) => <Video video={v} judul={data.judul} bahasa={bahasa} tanpaTautan={!!v.sumber && data.postingan.length > 0} />)}
         {gambar.map((g: string, i: number) => (
           <div class="bingkai"><Gambar src={g} alt={gambar.length > 1 ? `${data.judul}, ${i + 1}` : data.judul} lebar={640} class="utuh" style={ukuran(g)} /></div>
         ))}
